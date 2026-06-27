@@ -1,0 +1,170 @@
+\chapter{Project Planning \& Development Methodology}
+\label{ch:project_planning}
+
+\section{Introduction}
+Following the definition of the project context, objectives, and requirements presented in the previous chapter, this chapter focuses on the execution and realization of the Car Rental Management System. It describes the planning activities, project organization, development process, and the different phases followed throughout the implementation of the application.
+
+Effective planning plays a fundamental role in the success of any software project. It enables the organization of tasks, facilitates progress monitoring, and helps ensure that project objectives are achieved within the allocated timeframe. In addition, a structured development process contributes to improving project quality by providing a clear framework for analysis, design, implementation, testing, and documentation activities.
+
+This chapter presents the operational planning adopted during the project, including task identification, project scheduling, and activity organization. It also describes the successive phases that guided the development process, from requirements analysis and system design to implementation, testing, and final documentation. Finally, the chapter introduces the development environment and technologies used during the realization of the application.
+
+\section{Operational Planning}
+The successful realization of a software project requires careful planning and organization of activities. Operational planning is an essential step that allows project tasks to be identified, structured, and scheduled in a coherent manner. It provides a clear vision of the work to be performed and facilitates the monitoring of project progress throughout the development process.
+
+For the Car Rental Management System, operational planning was carried out by dividing the project into several major stages. Each stage was associated with specific objectives and deliverables, ensuring a progressive transition from requirements analysis to the final deployment-ready version of the application.
+
+The planning process aimed to establish a logical sequence of activities while maintaining consistency between the different phases of the project. Particular attention was given to the organization of analysis, design, implementation, testing, and documentation activities, as these phases constitute the core components of software development.
+
+The adopted roadmap provides a global overview of the project lifecycle and highlights the principal stages followed during the realization of the application.
+
+\input{figures/chapter2/2.1}
+
+Figure 2.1 presents the overall roadmap adopted during the realization of the Car Rental Management System. The project began with the analysis of requirements and the identification of functional and non-functional needs. This phase was followed by system modeling and database design activities, which established the structural foundation of the application.
+
+The implementation stage focused on backend development using Spring Boot, including the creation of RESTful APIs, business logic, and security mechanisms. Once the backend functionalities were completed, API testing and validation activities were performed to ensure the correctness and reliability of the developed services. Frontend development was then carried out to provide users with an intuitive interface and enable interaction with the system functionalities.
+
+Finally, the different components of the application were integrated and tested together before the documentation phase, which consisted of preparing the technical report, project diagrams, and supporting materials. This roadmap ensured a structured progression throughout the project and facilitated the successful realization of the proposed solution.
+
+\section{Task Breakdown Structure}
+\label{sec:task_breakdown}
+To ensure efficient project management and facilitate progress monitoring, the project was divided into a set of well-defined tasks. This decomposition made it possible to organize the development activities, assign priorities, and establish a logical sequence between the different phases of the project. Each task contributed to the realization of a specific objective and played an important role in the successful completion of the Car Rental Management System.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Project Task Breakdown}
+    \label{tab:project_task_breakdown}
+    \begin{tabular}{|l|p{0.30\textwidth}|p{0.50\textwidth}|}
+        \hline
+        \textbf{ID} & \textbf{Task} & \textbf{Description} \\ \hline
+        T1 & Requirements Analysis & Identification of project requirements, objectives, and stakeholders. \\ \hline
+        T2 & System Modeling & Preparation of UML diagrams and system specifications. \\ \hline
+        T3 & Database Design & Design of the relational database structure and entity relationships. \\ \hline
+        T4 & Backend Development & Implementation of RESTful APIs and business logic using Spring Boot. \\ \hline
+        T5 & Security Integration & Implementation of authentication and authorization using JWT and Spring Security. \\ \hline
+        T6 & Reservation Management Module & Development of reservation creation, modification, cancellation, and completion functionalities. \\ \hline
+        T7 & API Testing and Validation & Verification of application endpoints and business rules using Postman. \\ \hline
+        T8 & Frontend Development & Development of user interfaces and integration with backend services. \\ \hline
+        T9 & Documentation & Preparation of project documentation and final report. \\ \hline
+    \end{tabular}
+\end{table}
+
+The tasks presented in Table~\ref{tab:project_task_breakdown} were organized according to their logical dependencies and execution order. Requirements analysis and system modeling were conducted first in order to establish a clear understanding of the project objectives and define the expected functionalities. Database design activities followed, providing the structural foundation required for data management and application development.
+
+The implementation phase focused primarily on backend development, including the creation of entities, repositories, services, controllers, and RESTful APIs. Particular attention was given to the integration of security mechanisms through Spring Security and JWT authentication, ensuring controlled access to system resources according to user roles.
+
+A significant part of the development effort was dedicated to the reservation management module, which represents the core functionality of the application. This module includes reservation creation, validation, cancellation, completion, availability verification, and rental cost calculation. Once the backend functionalities were completed, testing activities were performed to validate the correctness of the implemented features and ensure compliance with the specified requirements.
+
+Frontend development was then carried out to provide a user-friendly interface and enable interaction with the backend services. Finally, documentation activities were conducted to summarize the project, describe the adopted approach, and present the results achieved throughout the development process.
+
+
+\section{Project Schedule}
+\label{sec:project_schedule}
+Project scheduling is an essential component of software project management. It provides a temporal view of the different activities to be performed and helps ensure that project objectives are achieved within the planned timeframe. A well-defined schedule facilitates task coordination, progress monitoring, and workload distribution throughout the development process.
+
+For the Car Rental Management System, the project schedule was established by organizing the major development activities according to their dependencies and execution order. The schedule covers the entire project lifecycle, including requirements analysis, system modeling, database design, backend development, testing activities, frontend development, system integration, and documentation.
+
+The resulting schedule is represented through a Gantt chart, which provides a graphical overview of the project timeline and illustrates the chronological progression of the different tasks.
+
+\input{figures/chapter2/2.2}
+
+Figure~\ref{fig:project_gantt} illustrates the temporal organization of the project activities and highlights the sequence in which the different development phases were carried out. The chart shows how the project progressed from analysis and design activities toward implementation, testing, integration, and documentation. By providing a clear representation of task scheduling, the Gantt chart facilitated project monitoring and helped ensure the coherent execution of the various development activities.
+
+
+
+
+
+\section{Development Process}
+\label{sec:development_process}
+The development of the Car Rental Management System was carried out through a structured sequence of activities that transformed the identified requirements into a functional software solution. The adopted process focused on the progressive realization of the application's different components, ensuring consistency between the project specifications, the database structure, and the implemented functionalities.
+
+The project started with the analysis of the requirements defined in the project specification. This phase made it possible to identify the different system actors, understand their needs, and determine the functionalities that the application should provide. Based on these requirements, the system structure and database model were designed in preparation for the implementation phase.
+
+The development phase focused primarily on the implementation of the backend application using Spring Boot. Several modules were developed to support the management of users, vehicles, reservations, and agencies. Particular attention was given to the reservation management functionality, which represents one of the core components of the system. Security mechanisms based on Spring Security and JSON Web Tokens (JWT) were also integrated to ensure secure authentication and controlled access to system resources.
+
+Once the backend services and APIs were available, frontend development activities were carried out in order to provide users with an interface allowing them to access and interact with the different functionalities of the application. The frontend communicates with the backend through RESTful APIs, enabling the exchange of data between users and the system.
+
+After the implementation stage, testing activities were performed to verify the behavior of the developed functionalities and validate the correctness of the exposed API endpoints. Finally, documentation activities were conducted to summarize the work accomplished and prepare the final project report.
+
+The overall development lifecycle adopted during the realization of the application is presented in Figure 2.3.
+
+\input{figures/chapter2/2.3}
+
+Figure 2.3 illustrates the principal phases followed during the realization of the Car Rental Management System. The process begins with requirements analysis and system design activities, which establish the functional and structural foundations of the application. The implementation stage is then divided into backend and frontend development activities, allowing the different components of the system to be progressively realized. Once development was completed, testing and validation activities were conducted to verify system functionality and integration. The process concluded with documentation activities and the preparation of the final project report.
+
+
+
+\section{Project Phases}
+\label{sec:project_phases}
+The realization of the Car Rental Management System was structured around a series of interconnected phases, each contributing to the progressive transformation of business requirements into a functional software solution. This approach ensured that the development process remained organized, coherent, and aligned with the objectives defined during the initial project specification stage. From requirements identification to final documentation, each phase played a crucial role in ensuring the quality, reliability, and maintainability of the developed application.
+
+\subsection{Requirements Analysis Phase}
+\label{subsec:requirements_analysis_phase}
+The requirements analysis phase represented the starting point of the project and aimed to establish a clear understanding of the operational needs of a car rental agency. This phase was based on the detailed study of the project specification and focused on identifying the various services that the application should provide to its users.
+
+A thorough analysis of the business environment made it possible to identify the principal actors interacting with the system. Three primary categories of users were defined: customers, agents, and administrators. Each actor possesses specific responsibilities and privileges within the application. Customers require access to vehicle information and reservation services, agents are responsible for operational rental activities, while administrators oversee the management of system resources and user accounts.
+
+The analysis phase also enabled the identification of the functional requirements that constitute the core features of the application. These requirements include user authentication, customer management, vehicle management, agency management, reservation processing, payment management, and notification handling. Special attention was devoted to the reservation process, as it represents the central business activity of the system and directly impacts both customer satisfaction and resource utilization.
+
+In addition to functional requirements, several non-functional requirements were identified. These include system security, data consistency, performance, reliability, maintainability, and scalability. Since the application manages sensitive user and reservation information, security requirements were considered particularly important during the specification process.
+
+The outcomes of this phase served as the foundation for all subsequent design and development activities. By establishing a comprehensive understanding of user needs and business processes, the requirements analysis phase provided a solid framework for the realization of the proposed solution.
+
+\subsection{System Design Phase}
+\label{subsec:system_design_phase}
+Following the requirements analysis stage, a system design phase was conducted to define the structural and technical foundations of the application. The objective of this phase was to transform the identified requirements into a coherent software architecture capable of supporting the expected functionalities while ensuring maintainability and extensibility.
+
+The design activities focused primarily on modeling the different components of the system and defining the relationships between the business entities involved in the rental process. Several core entities were identified, including users, customers, agents, agencies, vehicles, reservations, payments, and notifications. The interactions between these entities were carefully analyzed in order to guarantee data consistency and facilitate future application evolution.
+
+Particular attention was dedicated to the design of the reservation management process. Since reservations represent the principal interaction between customers and the rental agency, the database structure and application architecture were designed to support reservation creation, modification, cancellation, validation, and completion operations. The design also considered vehicle availability management to prevent scheduling conflicts and ensure the reliability of reservation data.
+
+The database conception phase played a significant role in establishing a robust data management framework. Relationships, constraints, and entity dependencies were carefully defined to preserve data integrity and optimize information retrieval operations. This design process ensured that the database could efficiently support the operational requirements of the application.
+
+Furthermore, the system architecture was organized according to a layered design approach. This architectural organization separates data access, business logic, and presentation concerns, thereby improving code maintainability and facilitating future enhancements. The design decisions made during this phase provided a stable technical foundation for the implementation stage.
+
+\subsection{Development Phase}
+\label{subsec:development_phase}
+The development phase constituted the core stage of the project and involved the implementation of the various functionalities identified during the analysis and design phases. The application backend was developed using Spring Boot, a modern framework that provides extensive support for the development of secure and scalable enterprise applications.
+
+The implementation process followed a structured layered architecture composed of entities, repositories, services, controllers, and Data Transfer Objects (DTOs). This organization promotes code modularity, simplifies maintenance activities, and ensures a clear separation of responsibilities between application components.
+
+Several management modules were implemented to support the operational needs of the rental agency. These modules include customer management, vehicle management, agency management, reservation management, payment management, and user administration functionalities. Each module was designed to interact seamlessly with the others while respecting the established business rules.
+
+A substantial portion of the development effort was dedicated to the reservation management module. This component represents one of the most critical functionalities of the system and was developed to support the complete reservation lifecycle. The implemented functionalities include reservation creation, modification, cancellation, completion, and status tracking. Additional business logic was integrated to verify vehicle availability, prevent reservation conflicts, calculate rental costs, and maintain consistency between reservation records and vehicle status.
+
+Security was also a major consideration throughout the implementation process. Authentication and authorization mechanisms were integrated using Spring Security and JSON Web Tokens (JWT). These technologies provide secure access control by ensuring that only authenticated users can access protected resources and that each user interacts exclusively with functionalities corresponding to their assigned role.
+
+In parallel with backend development, frontend implementation activities were carried out to provide an intuitive and user-friendly interface. The frontend serves as the interaction layer between users and the system, allowing customers, agents, and administrators to perform their respective operations through a graphical environment. Communication between the frontend and backend components is achieved through RESTful APIs, enabling efficient data exchange and seamless integration between the different application layers.
+
+The development phase resulted in the realization of a complete web-based management system capable of supporting the essential activities of a modern car rental agency.
+
+\subsection{Testing and Validation Phase}
+\label{subsec:testing_validation_phase}
+After the implementation of the application's core functionalities, testing and validation activities were conducted to verify the correctness, reliability, and consistency of the developed system. The primary objective of this phase was to ensure that the application satisfied the requirements defined during the analysis stage and behaved as expected under various operational scenarios.
+
+The validation process focused on the different modules of the application, with particular emphasis on authentication, authorization, and reservation management functionalities. User authentication workflows were tested to verify the effectiveness of the implemented security mechanisms and ensure that unauthorized access attempts were properly restricted.
+
+The reservation management module underwent extensive validation due to its importance within the overall system. Reservation creation, modification, cancellation, and completion operations were carefully tested to verify the correctness of the implemented business rules. Vehicle availability verification mechanisms were also evaluated to ensure that reservation conflicts were properly detected and prevented.
+
+API testing activities were performed to validate the behavior of the exposed REST endpoints and confirm the accuracy of the exchanged data. These tests contributed to identifying potential inconsistencies and ensuring proper communication between the backend and frontend components.
+
+The testing and validation phase played a crucial role in improving application quality and confirming that the developed solution met the operational requirements of the project.
+
+\subsection{Documentation Phase}
+\label{subsec:documentation_phase}
+The final phase of the project focused on documentation and knowledge consolidation activities. Documentation constitutes an essential component of software engineering projects, as it facilitates system understanding, maintenance, and future evolution.
+
+Throughout this phase, the different aspects of the project were documented in a structured and comprehensive manner. Technical documentation was prepared to describe the system architecture, database structure, implemented functionalities, and development approach adopted during the realization of the application.
+
+The documentation process also involved the preparation of UML diagrams, database models, system representations, and explanatory materials intended to support the presentation of the project. These artifacts provide a detailed overview of the developed solution and facilitate communication between developers, supervisors, and evaluators.
+
+Finally, the project report was prepared to summarize the work accomplished, present the adopted methodology, describe the implemented solution, and highlight the results obtained throughout the development process. This documentation phase ensured that the knowledge acquired during the project was properly formalized and that the developed system could be clearly presented during the final project defense.
+
+\section{Chapter Conclusion}
+\label{sec:chapter_conclusion}
+This chapter presented the organizational and operational aspects that guided the realization of the Car Rental Management System. The project planning activities, task decomposition, and project schedule provided a structured framework for managing the development process and monitoring project progress.
+
+The chapter also described the development lifecycle adopted throughout the project and detailed the different phases involved in transforming the identified requirements into a functional software solution. From requirements analysis and system design to implementation, testing, and documentation, each phase contributed to the successful realization of the application.
+
+The work accomplished during these stages established the technical and functional foundations of the system and ensured consistency between business requirements and the implemented solution. The resulting application provides a centralized platform for managing vehicles, customers, reservations, payments, and administrative operations within a car rental agency.
+
+Having presented the project execution process, the next chapter focuses on the specification and modeling aspects of the system. It introduces the application actors, UML modeling diagrams, system architecture, and database conception that form the structural basis of the developed solution.

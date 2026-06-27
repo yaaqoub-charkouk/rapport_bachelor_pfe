@@ -1,0 +1,19 @@
+% --- Table of Contents Page ---
+\newpage
+\thispagestyle{empty}
+\vspace*{2.2cm}
+
+\begin{center}
+    {\Large \textsc{\textbf{Table of Contents}}} \\[0.3cm]
+    {\color{accent}\rule{0.25\linewidth}{0.8pt}}
+\end{center}
+
+\vspace{1cm}
+
+\setstretch{1.2}
+
+% Permet de masquer temporairement le titre natif généré par LaTeX pour éviter le doublon
+\begingroup
+\renewcommand{\contentsname}{}
+\tableofcontents
+\endgroup

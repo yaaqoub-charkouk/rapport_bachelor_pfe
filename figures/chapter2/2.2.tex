@@ -1,0 +1,43 @@
+\begin{figure}[htbp]
+    \centering
+    \begin{ganttchart}[
+        canvas/.style={draw=black!20, fill=white},
+        hgrid={black!10},
+        vgrid={black!10},
+        x unit=0.58cm,
+        y unit title=0.6cm,
+        y unit chart=0.7cm,
+        title/.style={fill=black!5, draw=black!20},
+        title label font=\footnotesize\bfseries,
+        bar/.style={fill=blue!40!clear, draw=black!50},
+        bar height=0.6,
+        progress label text={},
+        bar label font=\footnotesize,
+        group right shift=0,
+        group top shift=.6,
+        group height=.2
+    ]{1}{16}
+        % Timeline Headers
+        \gantttitle{Project Timeline (16 Weeks)}{16} \\
+        \gantttitlelist{1,...,16}{1} \\
+        
+        % Specification & Conceptual Stage
+        \ganttbar[bar/.style={fill=gray!40, draw=black!60}]{T1: Requirements Analysis}{1}{2} \\
+        \ganttbar[bar/.style={fill=gray!50, draw=black!60}]{T2: System Modeling}{2}{4} \\
+        \ganttbar[bar/.style={fill=gray!60, draw=black!60}]{T3: Database Design}{4}{5} \\
+        
+        % Core Logic Realization
+        \ganttbar[bar/.style={fill=blue!40!gray, draw=black!60}]{T4: Backend Development}{5}{9} \\
+        \ganttbar[bar/.style={fill=blue!50!gray, draw=black!60}]{T5: Security Integration}{8}{10} \\
+        \ganttbar[bar/.style={fill=blue!60!gray, draw=black!60}]{T6: Reservation Management Module}{9}{12} \\
+        
+        % Testing & Interface Synthesis
+        \ganttbar[bar/.style={fill=teal!40, draw=black!60}]{T7: API Testing and Validation}{11}{13} \\
+        \ganttbar[bar/.style={fill=teal!60, draw=black!60}]{T8: Frontend Development}{12}{15} \\
+        
+        % Final Wrap-up
+        \ganttbar[bar/.style={fill=black!30, draw=black!60}]{T9: Documentation}{14}{16}
+    \end{ganttchart}
+    \caption{Project Gantt Chart}
+    \label{fig:project_gantt}
+\end{figure}

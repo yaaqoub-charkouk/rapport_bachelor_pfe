@@ -1,0 +1,94 @@
+\begin{figure}[!htbp]
+    \centering
+    % The resizebox command ensures it adjusts flawlessly to fit your text width
+    \resizebox{\textwidth}{!}{%
+    \begin{tikzpicture}[
+        node distance=0.4cm and 0.4cm,
+        % Core Main Title Block
+        core/.style={
+            rectangle, draw=accent, fill=accent, text=white, 
+            font=\large\bfseries\sffamily, rounded corners=4pt, 
+            align=center, minimum width=6.5cm, minimum height=1.3cm
+        },
+        % Secondary Layer Sub-Systems
+        subsystem/.style={
+            rectangle, draw=accent, fill=accent!8, text=accent, 
+            font=\small\bfseries\sffamily, rounded corners=2pt, 
+            align=center, minimum width=3.8cm, minimum height=1.0cm, thick
+        },
+        % Leaf Node Functionalities 
+        function/.style={
+            rectangle, draw=accent!60, fill=white, text=black!90,
+            font=\footnotesize\sffamily, align=center,
+            minimum width=3.6cm, minimum height=0.8cm
+        },
+        % Styling for connecting lines
+        connect/.style={draw=accent, thick, ->, >=latex}
+    ]
+
+        % =============================================================
+        % 1. LEVEL 0: CORE APPLICATION HUB
+        % =============================================================
+        \node[core] (system) at (6, 2.5) {Car Rental Management System\\Functional Architecture};
+
+        % =============================================================
+        % 2. LEVEL 1: MAIN FUNCTIONAL SUB-SYSTEMS
+        % =============================================================
+        \node[subsystem] (customer) at (1, 0) {Customer\\Sub-System};
+        \node[subsystem] (agent) at (6, 0) {Agent Operations\\Sub-System};
+        \node[subsystem] (admin) at (11, 0) {Administrative\\Control Panel};
+
+        % =============================================================
+        % 3. LEVEL 2: DETAILED PRODUCT FUNCTIONALITIES
+        % =============================================================
+        
+        % --- Customer Scope Pillars ---
+        \node[function, below=0.5cm of customer] (c1) {Registration \&\\Role-Based Auth};
+        \node[function, below=of c1] (c2) {Dynamic Fleet Browse\\\& Advanced Search};
+        \node[function, below=of c2] (c3) {Reservation Lifecycle\\(Book, Modify, Cancel)};
+        \node[function, below=of c3] (c4) {Payment Processing\\\& Booking History};
+
+        % --- Agent Scope Pillars ---
+        \node[function, below=0.5cm of agent] (ag1) {Active Reservation\\Workflow Tracking};
+        \node[function, below=of ag1] (ag2) {Vehicle Inspection\\\& Return Check-in};
+        \node[function, below=of ag2] (ag3) {Automated Invoicing\\\& Bill Generation};
+        \node[function, below=of ag3] (ag4) {Customer \& Vehicle\\Information Lookups};
+
+        % --- Administrative Scope Pillars ---
+        \node[function, below=0.5cm of admin] (ad1) {Fleet Asset \&\\Category Optimization};
+        \node[function, below=of ad1] (ad2) {User, Agent, \&\\Agency Management};
+        \node[function, below=of ad2] (ad3) {Financial Analytics\\\& KPI Reporting};
+        \node[function, below=of ad3] (ad4) {System Constraints\\\& Operation Logging};
+
+        % =============================================================
+        % 4. CONNECTIONS & FLOW paths
+        % =============================================================
+        
+        % Connect Master System Hub to Sub-Systems
+        \draw[connect] (system) -- (customer);
+        \draw[connect] (system) -- (agent);
+        \draw[connect] (system) -- (admin);
+
+        % Connect Sub-Systems to their respective functional columns
+        \draw[connect] (customer) -- (c1);
+        \draw[connect] (agent) -- (ag1);
+        \draw[connect] (admin) -- (ad1);
+        
+        % Structural linking paths within columns to map modular design cleanly
+        \draw[draw=accent!40, thick, -] (c1) -- (c2);
+        \draw[draw=accent!40, thick, -] (c2) -- (c3);
+        \draw[draw=accent!40, thick, -] (c3) -- (c4);
+
+        \draw[draw=accent!40, thick, -] (ag1) -- (ag2);
+        \draw[draw=accent!40, thick, -] (ag2) -- (ag3);
+        \draw[draw=accent!40, thick, -] (ag3) -- (ag4);
+
+        \draw[draw=accent!40, thick, -] (ad1) -- (ad2);
+        \draw[draw=accent!40, thick, -] (ad2) -- (ad3);
+        \draw[draw=accent!40, thick, -] (ad3) -- (ad4);
+
+    \end{tikzpicture}%
+    }
+    \caption{Functional Breakdown Structure (FBS) showcasing system modules and capabilities.}
+    \label{fig:functional_breakdown}
+\end{figure}

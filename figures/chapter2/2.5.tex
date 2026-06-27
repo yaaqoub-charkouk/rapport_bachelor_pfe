@@ -1,0 +1,36 @@
+\begin{figure}[!htbp]
+    \centering
+    \resizebox{\textwidth}{!}{%
+    \begin{tikzpicture}[
+        node distance=0.5cm and 0.8cm,
+        block/.style={
+            rectangle, draw=accent, fill=accent!5, thick,
+            rounded corners=3pt, align=center, font=\small\sffamily,
+            minimum width=2.8cm, minimum height=1.1cm
+        },
+        line/.style={draw=accent, thick, ->, >=latex}
+    ]
+        % Nodes
+        \node[block] (p1) {Phase 1:\\Requirements \&\\Specification};
+        \node[block, right=of p1] (p2) {Phase 2:\\Architecture \&\\UI/UX Design};
+        \node[block, right=of p2] (p3) {Phase 3:\\Full-Stack\\Development};
+        \node[block, right=of p3] (p4) {Phase 4:\\Testing \&\\Quality Assurance};
+        \node[block, right=of p4] (p5) {Phase 5:\\Deployment \&\\Final Report};
+
+        % Direct Connections
+        \draw[line] (p1) -- (p2);
+        \draw[line] (p2) -- (p3);
+        \draw[line] (p3) -- (p4);
+        \draw[line] (p4) -- (p5);
+
+        % Feedback loops (Iterative nature)
+        \draw[line] (p4.bottom) -- ++(0,-0.4) -| (p3.bottom) 
+            node[pos=0.2, below, font=\scriptsize\sffamily\color{accent}] {Bug Fixing};
+        \draw[line] (p3.top) -- ++(0,0.4) -| (p2.top)
+            node[pos=0.2, above, font=\scriptsize\sffamily\color{accent}] {Design Refinement};
+
+    \end{tikzpicture}%
+    }
+    \caption{Adopted iterative Software Development Life Cycle (SDLC) methodology.}
+    \label{fig:sdlc_methodology}
+\end{figure}

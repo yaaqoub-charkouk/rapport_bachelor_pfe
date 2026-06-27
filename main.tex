@@ -1,0 +1,62 @@
+\documentclass[12pt, a4paper, oneside]{report}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{geometry}
+\geometry{top=2cm, bottom=2cm, left=2.5cm, right=2.5cm}
+\usepackage{setspace}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{ragged2e}
+\usepackage{array}
+\definecolor{accent}{RGB}{20, 40, 80}
+
+\usepackage{changepage}
+\usepackage{longtable}
+
+\usepackage{tocloft}
+\renewcommand{\cftfigfont}{}                     % "Figure 3.1" prefix style
+\renewcommand{\cftfigdotsep}{1.5}                % dot-leader spacing
+
+\usepackage{tikz}
+\usetikzlibrary{positioning, arrows.meta}
+
+% --- THE FIXES START HERE ---
+
+% 1. Automatically keep figures inside their sections without forcing rigid page breaks
+\usepackage[section]{placeins} 
+
+% 2. Relax LaTeX's strict float rules so text and images mix smoothly on the same page
+\renewcommand{\topfraction}{0.85}      % Max percentage of page taken by figures at the top (increased to 85%)
+\renewcommand{\bottomfraction}{0.70}   % Max percentage of page taken by figures at the bottom
+\renewcommand{\textfraction}{0.15}     % Minimum percentage of the page that MUST be text (reduced to 15%)
+\renewcommand{\floatpagefraction}{0.70}% A separate float page will only be created if the figure fills 70%+ of it
+
+\usepackage{pgfgantt}
+
+% --- THE FIXES END HERE ---
+
+\begin{document}
+
+% \input{cover_page}
+% \input{dedications}
+% \input{acknowledgements}
+% \input{abstract}
+% \input{acronyms}
+% \input{list_of_figures}
+% \input{list_of_tables}
+% \input{table_of_content}
+% \input{general_introduction}
+
+% --- Core Body Chapters ---
+% \input{chapter1/chapter1_title}
+% \input{chapter1/chapter1}
+
+% chapter 2
+% \input{chapter2/chapter2_title}
+% \input{chapter2/chapter2}
+
+%chapter3
+\input{chapter3/chapter3_title}
+\input{chapter3/chapter3}
+
+\end{document}

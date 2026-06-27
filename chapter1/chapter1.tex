@@ -1,0 +1,214 @@
+\chapter{Project Context \& Requirements Specification}
+\label{ch:project_context}
+
+\section{Introduction}
+This chapter presents the general context of the project and introduces the problem addressed by the proposed solution. It defines the project objectives, analyzes existing management approaches, and specifies the functional and non-functional requirements of the Car Rental Management System. These elements establish the foundation for the design and implementation phases presented in the following chapters.
+
+\section{Academic Context}
+This End-of-Studies Project (\textit{Projet de Fin d'Études} - PFE) was carried out as part of the requirements for obtaining the Bachelor's Degree in Computer Science at the Faculty of Sciences of Tetouan, Abdelmalek Essaâdi University.
+
+The project provided an opportunity to apply the theoretical and practical knowledge acquired throughout the academic curriculum, particularly in software engineering, object-oriented programming, database systems, web technologies, and information systems design. The objective was to develop a software solution capable of addressing real-world business needs while respecting software quality, maintainability, and security principles.
+
+\section{Car Rental Domain Overview}
+The car rental industry plays an important role in providing flexible transportation solutions for individuals and organizations. Daily operations within a rental agency involve managing vehicles, customers, reservations, rental contracts, and administrative activities.
+
+As the number of customers and vehicles increases, manual management becomes increasingly difficult and may lead to reservation conflicts, data inconsistencies, and operational inefficiencies. Consequently, information systems have become essential tools for improving service quality, optimizing resource utilization, and ensuring reliable management of rental activities.
+
+\input{figures/chapter1/1.1}
+
+The operational workflow and system evolution commonly followed by car rental agencies establish the foundational workflow from vehicle consultation to reservation management. Understanding this process is essential for identifying the business requirements that the proposed system must support.
+
+\section{Project Presentation}
+The purpose of this project is to design and implement a web-based Car Rental Management System capable of centralizing and automating the core activities of a rental agency.
+
+The system facilitates the management of vehicles, customers, reservations, agencies, and rental operations through a secure and centralized platform. It provides dedicated functionalities for customers, agents, and administrators, allowing each category of user to perform operations according to their assigned responsibilities.
+
+\section{Stakeholders Identification}
+Several stakeholders interact directly or indirectly with the proposed system. Identifying these actors is essential for understanding business requirements and defining system functionalities.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Project Stakeholders}
+    \label{tab:project_stakeholders}
+    \begin{tabular}{|l|p{0.65\textwidth}|}
+        \hline
+        \textbf{Stakeholder} & \textbf{Description} \\ \hline
+        Customer & Creates and manages vehicle reservations. \\ \hline
+        Agent & Handles operational rental activities. \\ \hline
+        Administrator & Manages vehicles, users, and agencies. \\ \hline
+        Agency & Organizational entity responsible for vehicle fleet management. \\ \hline
+    \end{tabular}
+\end{table}
+
+The identification of stakeholders facilitates the definition of user expectations and contributes to the development of a solution that addresses operational requirements effectively.
+
+\section{Problem Statement}
+Many car rental agencies continue to rely on manual procedures, paper-based records, spreadsheets, or isolated management tools to handle reservations, customer information, and vehicle tracking.
+
+Such approaches often lead to several operational difficulties, including reservation conflicts, difficulties in monitoring vehicle availability, data redundancy, increased administrative workload, and limited visibility of rental activities.
+
+These limitations reduce operational efficiency and may negatively impact customer satisfaction. Therefore, there is a need for a centralized information system capable of automating and securing the management of rental operations.
+
+\section{Project Objectives}
+The primary objective of this project is to develop a secure and efficient Car Rental Management System that supports the operational needs of a car rental agency.
+
+The specific objectives are:
+\begin{itemize}
+    \item Automate rental management processes.
+    \item Improve reservation management.
+    \item Facilitate vehicle tracking and monitoring.
+    \item Enhance customer management.
+    \item Centralize business data.
+    \item Reduce manual administrative tasks.
+    \item Ensure secure access to system resources.
+    \item Provide a scalable and maintainable software solution.
+\end{itemize}
+
+\section{Existing System Analysis}
+Before proposing a new solution, it is important to analyze the management approaches commonly adopted in the car rental sector and identify their strengths and limitations. Such an analysis provides a better understanding of the operational challenges faced by rental agencies and helps define the requirements of an effective management system.
+
+Traditional management methods generally rely on paper documents, spreadsheets, or standalone applications to record customer information, manage vehicle availability, and process reservations. While these approaches may be sufficient for small-scale operations, they become increasingly difficult to maintain as the number of customers, vehicles, and rental transactions grows. The manual handling of information may also increase the risk of data inconsistencies, reservation conflicts, and delays in accessing important operational information.
+
+Semi-automated solutions based on desktop applications or local spreadsheets provide a higher level of organization by digitizing part of the management process. However, these solutions often suffer from limited accessibility, reduced collaboration capabilities, and difficulties in maintaining a centralized and consistent dataset when multiple users are involved in daily operations.
+
+Commercial management platforms are also available on the market and generally offer a wide range of functionalities for fleet management, reservation processing, customer administration, and reporting. Although these solutions can improve operational efficiency, they often involve significant acquisition and maintenance costs. Furthermore, some commercial products may include functionalities that exceed the actual requirements of small and medium-sized rental agencies, resulting in increased complexity and reduced flexibility.
+
+To better understand these alternatives, a comparative analysis was conducted based on several criteria, including operational efficiency, data integrity, accessibility, resource utilization, and user satisfaction. This analysis highlights the advantages of adopting a centralized digital management solution capable of automating key business processes, improving data consistency, facilitating information access, and supporting the day-to-day activities of a car rental agency.
+
+
+\input{figures/chapter1/1.2}
+
+A comprehensive analysis compares the most common management approaches according to criteria such as operational efficiency, data integrity, accessibility, resource utilization, and user satisfaction. The comparison highlights the benefits of adopting a centralized digital management solution.
+
+\section{Project Scope}
+The project scope defines the functionalities included in the developed system and identifies features that remain outside the boundaries of the current implementation.
+
+\subsection{Included Features}
+\begin{itemize}
+    \item User authentication and authorization.
+    \item Vehicle management.
+    \item Reservation management.
+    \item Customer management.
+    \item Agency management.
+    \item Invoice generation.
+    \item Reservation tracking and monitoring.
+\end{itemize}
+
+\subsection{Excluded Features}
+\begin{itemize}
+    \item Online payment gateways.
+    \item GPS vehicle tracking.
+    \item Mobile applications.
+    \item Third-party service integrations.
+\end{itemize}
+Clearly defining the project scope helps maintain realistic expectations and ensures that development efforts remain aligned with project objectives.
+
+\section{Proposed Solution}
+To address the limitations identified in existing management approaches, a web-based Car Rental Management System was developed.
+
+The proposed solution centralizes all rental operations within a single platform and provides secure access to customers, agents, and administrators through role-based authorization mechanisms. The system aims to improve operational efficiency, ensure data consistency, and facilitate the management of rental activities through an integrated information system.
+
+\input{figures/chapter1/1.3}
+
+The conceptual baseline presents a high-level overview of the proposed solution. The system centralizes the management of vehicles, customers, reservations, and agencies within a unified platform accessible to different user roles while maintaining a common and consistent data repository.
+
+\section{System Actors}
+The proposed application involves several actors who interact with the system according to their responsibilities and access privileges. Identifying these actors is essential for understanding system requirements and defining the services offered by the application.
+
+The system distinguishes three primary actors:
+\begin{itemize}
+    \item Customer
+    \item Agent
+    \item Administrator
+\end{itemize}
+
+\input{figures/chapter1/1.4}
+
+The mapped actor boundaries illustrate who interacts with the Car Rental Management System and their relationship with the application. Each actor is granted a specific set of permissions according to their role within the rental process.
+
+\section{Product Functionalities}
+The functionalities of the system are organized according to the different categories of users and their operational responsibilities.
+
+\subsection{Customer Functionalities}
+\begin{itemize}
+    \item Account registration.
+    \item User authentication.
+    \item Vehicle consultation.
+    \item Reservation creation.
+    \item Reservation modification.
+    \item Reservation cancellation.
+    \item Reservation history consultation.
+\end{itemize}
+
+\subsection{Agent Functionalities}
+\begin{itemize}
+    \item Reservation management.
+    \item Vehicle return processing.
+    \item Customer consultation.
+    \item Invoice generation.
+\end{itemize}
+
+\subsection{Administrator Functionalities}
+\begin{itemize}
+    \item Vehicle management.
+    \item Customer management.
+    \item Agency management.
+    \item Agent management.
+    \item Access to reports and statistics.
+\end{itemize}
+
+\input{figures/chapter1/1.5}
+
+The functional distribution breakdown provides a global overview of the features offered by the system and illustrates their distribution among the different actors.
+
+\section{Functional Requirements}
+Functional requirements define the services that the application must provide to its users.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Functional Requirements}
+    \label{tab:functional_requirements}
+    \begin{tabular}{|l|l|}
+        \hline
+        \textbf{ID} & \textbf{Requirement} \\ \hline
+        FR1 & User registration \\ \hline
+        FR2 & User authentication \\ \hline
+        FR3 & Vehicle management \\ \hline
+        FR4 & Vehicle consultation \\ \hline
+        FR5 & Reservation creation \\ \hline
+        FR6 & Reservation modification \\ \hline
+        FR7 & Reservation cancellation \\ \hline
+        FR8 & Vehicle return management \\ \hline
+        FR9 & Agency management \\ \hline
+        FR10 & Invoice generation \\ \hline
+    \end{tabular}
+\end{table}
+
+These requirements constitute the core functionalities that must be implemented by the system.
+
+\section{Non-Functional Requirements}
+In addition to functional requirements, the system must satisfy several quality attributes to ensure reliability and maintainability.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Non-Functional Requirements}
+    \label{tab:non_functional_requirements}
+    \begin{tabular}{|l|p{0.65\textwidth}|}
+        \hline
+        \textbf{Category} & \textbf{Description} \\ \hline
+        Security & Authentication and authorization mechanisms \\ \hline
+        Performance & Fast response times for user requests \\ \hline
+        Reliability & Data consistency and transaction integrity \\ \hline
+        Availability & Continuous access during normal operation \\ \hline
+        Maintainability & Modular and well-structured codebase \\ \hline
+        Scalability & Ability to support future extensions \\ \hline
+        Usability & User-friendly interfaces and interactions \\ \hline
+    \end{tabular}
+\end{table}
+
+These requirements ensure that the developed solution remains secure, reliable, and maintainable throughout its lifecycle.
+
+\section{Conclusion}
+This chapter presented the project context, identified the main challenges faced by car rental agencies, and defined the objectives and scope of the proposed solution. It also introduced the stakeholders, system actors, functionalities, and the functional and non-functional requirements that guide the development of the application.
+
+The next chapter focuses on the project execution process, including operational planning, task organization, project scheduling, and the different phases followed during the development of the Car Rental Management System.

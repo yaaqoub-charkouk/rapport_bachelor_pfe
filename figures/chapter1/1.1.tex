@@ -1,0 +1,34 @@
+\begin{figure}[!htbp]
+    \centering
+    % adjustbox or scalebox guarantees it matches your exact margins
+    \resizebox{\textwidth}{!}{%
+    \begin{tikzpicture}[
+        node distance=0.1cm and 1.0cm, % Slightly reduced distance to fit horizontally
+        stage/.style={
+            rectangle, 
+            draw=blue!70!black, 
+            fill=blue!5, 
+            thick, 
+            rounded corners, 
+            minimum width=0.6cm, 
+            minimum height=0.2cm, 
+            align=center, 
+            font=\small
+        },
+        arrow/.style={-latex, thick, double, blue!70!black}
+    ]
+        % Nodes
+        \node[stage] (manual) {1. Manual Era\\(Paper Ledgers)};
+        \node[stage, right=of manual] (legacy) {2. Legacy Desktop\\(Isolated Databases)};
+        \node[stage, right=of legacy] (enterprise) {3. ERP Systems\\(Integrated Local)};
+        \node[stage, right=of enterprise] (modern) {4. Web \& Cloud\\(Automated Platforms)};
+
+        % Arrows
+        \draw[arrow] (manual) -- (legacy);
+        \draw[arrow] (legacy) -- (enterprise);
+        \draw[arrow] (enterprise) -- (modern);
+    \end{tikzpicture}%
+    }
+    \caption{Evolution of Information Systems in Business Management.}
+    \label{fig:is_evolution}
+\end{figure}

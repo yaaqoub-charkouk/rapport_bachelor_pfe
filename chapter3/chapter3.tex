@@ -1,0 +1,94 @@
+\section{Introduction}
+\label{sec:modeling_introduction}
+The specification and modeling phase constitutes a fundamental step in the software development process, as it provides a formal representation of the system's structure, functionalities, and interactions. By transforming business requirements into standardized models, this phase facilitates communication between stakeholders and developers while ensuring a clear understanding of the system before implementation.
+
+For the Car Rental Management System, modeling activities were conducted using the Unified Modeling Language (UML), which offers a set of graphical representations for describing system behavior, user interactions, and data structures. These models contribute to the analysis, design, and documentation of the application by providing a comprehensive view of its functional and technical aspects.
+
+This chapter presents the different actors involved in the system and describes their interactions through UML use case diagrams. It also introduces the class diagram and sequence diagrams used to represent the structural and behavioral aspects of the application. Finally, the chapter presents the overall architecture of the system and the design of the underlying database, which together constitute the foundation of the developed solution.
+
+
+\section{Application Actors}
+\label{sec:application_actors}
+The Car Rental Management System is designed to support the activities of the different stakeholders involved in the vehicle rental process. During the requirements analysis phase, three principal actors were identified based on their responsibilities and interactions with the application: the Customer, the Agent, and the Administrator.
+
+Each actor is associated with a specific set of permissions and functionalities that reflect their role within the rental agency. Customers primarily interact with the system to consult available vehicles, manage reservations, and perform rental-related operations. Agents are responsible for supervising daily rental activities and processing operational transactions. Administrators, on the other hand, possess extended privileges that enable them to manage system resources and oversee the overall functioning of the application.
+
+The identification of these actors played a fundamental role in the modeling process, as it allowed the system functionalities to be organized according to user responsibilities and access rights. The interactions between these actors and the application constitute the basis of the UML models presented in the following sections, particularly the use case diagrams that describe the functional behavior of the system.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Application Actors and Main Responsibilities}
+    \label{tab:application_actors}
+    \vspace{0.2cm}
+    \small
+    \begin{tabular}{|l|p{0.70\textwidth}|}
+        \hline
+        \textbf{Actor} & \textbf{Main Responsibilities} \\ \hline
+        \textbf{Customer} & Consult available vehicles, create reservations, modify or cancel reservations, perform payments, and view reservation history. \\ \hline
+        \textbf{Agent} & Manage reservations, process vehicle returns, generate invoices, and consult customer and vehicle information. \\ \hline
+        \textbf{Administrator} & Manage vehicles, customers, agents, agencies, and supervise the overall operation of the system. \\ \hline
+    \end{tabular}
+\end{table}
+
+The actors presented in Table~\ref{tab:application_actors} represent the primary users of the Car Rental Management System and serve as the foundation for the use case analysis developed throughout this chapter. Their interactions with the application make it possible to identify the different services that the system must provide and facilitate the construction of the UML models used during the design phase.
+
+
+%DIAGRAMS
+\section{Unified Modeling Language (UML)}
+\label{sec:uml}
+
+The Unified Modeling Language (UML) is a standardized graphical modeling language widely used in software engineering for the analysis, design, and documentation of information systems. UML provides a collection of diagrams that enable developers and stakeholders to visualize system functionalities, structural components, and interactions in a clear and organized manner.
+
+The use of UML facilitates communication between project participants by providing a common representation of the system independently of implementation technologies. Through graphical models, UML helps translate business requirements into technical specifications and supports the design of software architectures that are both coherent and maintainable.
+
+Within the framework of the Car Rental Management System, UML was employed to model the functional and structural aspects of the application. The diagrams developed during the design phase provide a comprehensive view of the system and serve as a reference throughout the implementation process.
+
+The principal UML diagrams used in this project are:
+
+\begin{itemize}
+\item \textbf{Use Case Diagrams}: used to describe the interactions between system actors and the functionalities provided by the application.
+
+\item \textbf{Class Diagram}: used to represent the static structure of the system, including entities, attributes, methods, and relationships.
+
+\item \textbf{Sequence Diagrams}: used to illustrate the chronological exchange of messages between system components during the execution of specific functionalities.
+
+\end{itemize}
+
+These diagrams collectively provide a detailed representation of the application's behavior, architecture, and data organization. The following sections present the UML models developed for the Car Rental Management System and explain their role in the overall system design.
+
+
+\subsection{Customer Use Case Diagram}
+\label{subsec:customer_use_case_diagram}
+The Customer represents the primary actor of the Car Rental Management System. This actor interacts with the application to perform operations related to vehicle consultation, reservation management, payment processing, and personal account management. The functionalities provided to customers are designed to simplify the vehicle rental process while ensuring a smooth and efficient user experience.
+
+Before accessing protected functionalities, customers must create an account and authenticate themselves within the system. Once authenticated, they can consult the available vehicles, manage their profile information, and perform reservation-related operations. The reservation process constitutes the central activity of the Customer actor and includes the verification of vehicle availability as well as the calculation of the rental cost before a reservation can be successfully created.
+
+Customers are also able to modify or cancel existing reservations according to their needs. Furthermore, the system allows them to consult their reservation history and perform payments associated with confirmed reservations. After payment, invoices can be downloaded for administrative and accounting purposes.
+
+The use case diagram presented in Figure~\ref{fig:customer_usecase} illustrates the different interactions between the Customer actor and the Car Rental Management System, as well as the relationships between the principal use cases and their associated functionalities.
+
+\input{figures/chapter3/3.1}
+
+Figure~\ref{fig:customer_usecase} shows that the Customer actor interacts with the system through a set of functionalities dedicated to vehicle rental management. The diagram highlights the central role of the reservation process and illustrates the mandatory operations associated with reservation creation through UML \textit{include} relationships. In particular, the system must verify vehicle availability and calculate the rental cost before confirming a reservation request. These interactions ensure the consistency of reservation data and contribute to the reliability of the rental process.
+
+The Customer Use Case Diagram provides a functional representation of the services offered to customers and serves as a foundation for the subsequent UML models developed in this chapter, including sequence diagrams and the overall system design.
+
+
+
+\subsection{Agent Use Case Diagram}
+\label{subsec:agent_use_case_diagram}
+The Agent is one of the principal actors of the Car Rental Management System and is responsible for managing the daily operational activities of the rental agency. Unlike customers, who mainly interact with the system to perform rental requests, agents supervise and process reservations, monitor vehicle returns, validate payments, and consult information related to customers and vehicles.
+
+To access the operational functionalities of the application, the agent must first authenticate within the system. Once authenticated, the agent can manage reservations throughout their lifecycle. This process includes creating new reservations, modifying existing reservations, cancelling reservations when required, and consulting reservation information. During the creation of a reservation, the system performs essential operations such as verifying vehicle availability and confirming the reservation before it is finalized.
+
+The agent is also responsible for handling vehicle returns. This activity constitutes an important part of the rental process because it ensures that rented vehicles are returned according to the agreed conditions. During the return procedure, the system allows the agent to verify the condition of the vehicle, calculate possible delays, generate the corresponding invoice, and close the reservation once the return operation is completed.
+
+In addition to reservation management and vehicle return processing, the agent can validate customer payments and consult information related to customers and vehicles. These functionalities contribute to the efficient management of rental operations and facilitate the monitoring of agency activities.
+
+The use case diagram presented in Figure~\ref{fig:agent_usecase} illustrates the interaction models of the Agent actor and presents the connection paths between the agent and the different operational services provided by the Car Rental Management System.
+
+\input{figures/chapter3/3.2}
+
+As illustrated in Figure~\ref{fig:agent_usecase}, the Agent actor interacts with several operational functionalities that support the management of reservations, vehicle returns, payments, and customer services. The diagram also highlights the \textit{include} relationships associated with reservation management and vehicle return processing, emphasizing the mandatory operations required to ensure the consistency and reliability of rental transactions. These interactions enable agents to efficiently supervise the rental process while maintaining accurate and up-to-date information within the central system.
+
+
