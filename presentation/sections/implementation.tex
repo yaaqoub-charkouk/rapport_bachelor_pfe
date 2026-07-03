@@ -1,0 +1,95 @@
+% =============================================================================
+%  SLIDES 24–29 — Implementation
+% =============================================================================
+\section{Implementation}
+
+% ─── Slide 24: Technologies Used ────────────────────────────────────────────
+% tech_used.png is PORTRAIT (1122x1402, ratio 0.80)
+\begin{frame}{Technologies Used}
+
+    \portraitslide{figures/chapter4/tech_used.png}{%
+        \vspace{0.3cm}
+        {\color{accent}\normalsize\bfseries Technology Stack}
+
+        \vspace{0.3cm}
+
+        \begin{itemize}
+            \item \hl{Spring Boot} — backend
+            \item \hl{React / Next.js} — frontend
+            \item \hl{MariaDB} — database
+            \item \hl{Spring Security + JWT}
+            \item \hl{Hibernate / JPA} — ORM
+            \item Maven, Postman, Git
+        \end{itemize}
+
+        \vspace{0.3cm}
+        {\color{textMid}\small Modern full-stack environment.}
+    }
+
+\end{frame}
+
+
+% ─── Slide 25: Backend Architecture ─────────────────────────────────────────
+% backend_architecture.png is LANDSCAPE (1536x1024, ratio 1.5)
+\begin{frame}{Backend Architecture}
+
+    \vspace{-0.2cm}
+    \landscapefig{figures/chapter4/backend_architecture.png}
+
+\end{frame}
+
+
+% ─── Slide 26: Database Persistence ─────────────────────────────────────────
+% database_architecture.png is PORTRAIT (1182x1330, ratio 0.89)
+\begin{frame}{Database Persistence}
+
+    \portraitslide{figures/chapter4/database_architecture.png}{%
+        \vspace{0.3cm}
+        {\color{accent}\normalsize\bfseries Spring Data JPA}
+
+        \vspace{0.3cm}
+
+        \begin{itemize}
+            \item \hl{Hibernate} ORM mapping
+            \item JPA entities → DB tables
+            \item Repository pattern
+            \item Auto CRUD operations
+            \item Custom queries
+            \item \hl{MariaDB} persistence
+        \end{itemize}
+
+        \vspace{0.3cm}
+        {\color{textMid}\small Docker volume ensures data durability.}
+    }
+
+\end{frame}
+
+
+% ─── Slide 27: Frontend Architecture ────────────────────────────────────────
+% frontend_architecture.png is LANDSCAPE (2398x1242, ratio 1.93) — very wide
+\begin{frame}{Frontend Architecture}
+
+    \vspace{-0.2cm}
+    \landscapefig{figures/chapter4/frontend_architecture.png}
+
+\end{frame}
+
+
+% ─── Slide 28: Authentication Workflow ──────────────────────────────────────
+% login_flow_auth.png is LANDSCAPE (1536x1024, ratio 1.5) — key workflow
+\begin{frame}{Authentication Workflow}
+
+    \vspace{-0.2cm}
+    \landscapefig{figures/chapter4/login_flow_auth.png}
+
+\end{frame}
+
+
+% ─── Slide 29: Reservation Workflow ─────────────────────────────────────────
+% reservation_module.png is LANDSCAPE (1536x1024, ratio 1.5) — key workflow
+\begin{frame}{Reservation Management Workflow}
+
+    \vspace{-0.2cm}
+    \landscapefig{figures/chapter4/reservation_module.png}
+
+\end{frame}

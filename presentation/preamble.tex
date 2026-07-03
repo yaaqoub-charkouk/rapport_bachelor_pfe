@@ -1,0 +1,194 @@
+% =============================================================================
+%  PREAMBLE — Modern Minimalistic Beamer Theme
+%  Inspired by Metropolis / Apple Keynote / Clean Academic Presentations
+% =============================================================================
+
+\documentclass[
+    aspectratio=169,          % 16:9 widescreen
+    10pt,                     % base font size
+    t                         % top-align frame content
+]{beamer}
+
+% ─── Encoding & Language ─────────────────────────────────────────────────────
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+
+% ─── Typography ──────────────────────────────────────────────────────────────
+\usepackage{FiraSans}           % Modern sans-serif (Metropolis-like)
+\usepackage{FiraMono}           % Monospace companion
+\usepackage{microtype}          % Improved text rendering
+
+% ─── Graphics & Layout ──────────────────────────────────────────────────────
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{calc}
+\usepackage{pdfpages}
+\usepackage{multicol}
+
+% ─── Absolute positioning for overlays ───────────────────────────────────────
+\usepackage[absolute,overlay]{textpos}
+
+% =============================================================================
+%  COLOR PALETTE — Consistent with the report's accent color
+% =============================================================================
+\definecolor{accent}{RGB}{20, 40, 80}           % Report's deep navy blue
+\definecolor{accentLight}{RGB}{41, 82, 163}     % Lighter variant
+\definecolor{accentSoft}{RGB}{230, 236, 245}    % Very light tint for backgrounds
+\definecolor{textDark}{RGB}{33, 33, 33}         % Near-black for body text
+\definecolor{textMid}{RGB}{100, 100, 100}       % Medium gray for subtitles
+\definecolor{textLight}{RGB}{150, 150, 150}     % Light gray for captions
+\definecolor{bgWhite}{RGB}{255, 255, 255}       % Pure white background
+\definecolor{bgLight}{RGB}{248, 249, 252}       % Off-white for contrast frames
+\definecolor{lineGray}{RGB}{220, 224, 230}      % Subtle rule lines
+\definecolor{successGreen}{RGB}{39, 174, 96}    % For highlights
+\definecolor{warmOrange}{RGB}{230, 126, 34}     % For emphasis
+
+% =============================================================================
+%  BEAMER THEME SETUP — Strip everything, rebuild minimally
+% =============================================================================
+\usetheme{default}
+\usecolortheme{default}
+\usefonttheme{default}
+
+% Remove ALL navigation and chrome
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{headline}{}
+\setbeamertemplate{footline}{}
+\setbeamertemplate{frametitle continuation}{}
+
+% ─── Background ──────────────────────────────────────────────────────────────
+\setbeamercolor{background canvas}{bg=bgWhite}
+
+% ─── Frame Title ─────────────────────────────────────────────────────────────
+\setbeamercolor{frametitle}{fg=accent, bg=bgWhite}
+\setbeamerfont{frametitle}{size=\Large, series=\bfseries}
+
+% Custom frame title with bottom accent line
+\setbeamertemplate{frametitle}{%
+    \vspace{0.5cm}%
+    \insertframetitle%
+    \par\vspace{2pt}%
+    {\color{accentLight}\rule{2.5cm}{1.5pt}}%
+    \vspace{0.3cm}%
+}
+
+% ─── Text Colors ─────────────────────────────────────────────────────────────
+\setbeamercolor{normal text}{fg=textDark}
+\setbeamercolor{structure}{fg=accent}
+
+% ─── Itemize ─────────────────────────────────────────────────────────────────
+\setbeamertemplate{itemize item}{\color{accentLight}\raisebox{0.15ex}{\scriptsize$\blacksquare$}}
+\setbeamertemplate{itemize subitem}{\color{accentLight}\raisebox{0.12ex}{\tiny$\blacksquare$}}
+\setbeamertemplate{itemize subsubitem}{\color{textMid}\raisebox{0.12ex}{\tiny$\bullet$}}
+\setbeamerfont{itemize item}{size=\normalsize}
+\setbeamerfont{itemize subitem}{size=\small}
+\setbeamercolor{itemize item}{fg=accentLight}
+\setbeamercolor{itemize subitem}{fg=accentLight}
+\setlength{\leftmargini}{1.2em}
+\setlength{\leftmarginii}{1.2em}
+
+% ─── Enumerate ───────────────────────────────────────────────────────────────
+\setbeamertemplate{enumerate item}{\insertenumlabel.}
+\setbeamercolor{enumerate item}{fg=accent}
+\setbeamerfont{enumerate item}{series=\bfseries}
+
+% ─── Blocks (minimal style) ─────────────────────────────────────────────────
+\setbeamercolor{block title}{fg=bgWhite, bg=accent}
+\setbeamercolor{block body}{fg=textDark, bg=accentSoft}
+\setbeamerfont{block title}{size=\normalsize, series=\bfseries}
+
+% ─── Section Pages ───────────────────────────────────────────────────────────
+\AtBeginSection[]{%
+    \begin{frame}[plain,noframenumbering]
+        \vfill
+        \begin{center}
+            {\color{textLight}\large\textsc{Part \thesection}}\\[0.4cm]
+            {\color{accent}\Huge\bfseries\insertsection}\\[0.3cm]
+            {\color{accentLight}\rule{3cm}{1.5pt}}
+        \end{center}
+        \vfill
+    \end{frame}
+}
+
+% ─── Footline with page number ───────────────────────────────────────────────
+\setbeamertemplate{footline}{%
+    \hfill%
+    {\color{textLight}\footnotesize\insertframenumber\,/\,\inserttotalframenumber}%
+    \hspace{0.4cm}\vspace{0.3cm}%
+}
+
+% =============================================================================
+%  CUSTOM COMMANDS
+% =============================================================================
+
+% ── Landscape figure: fills almost the entire slide ──────────────────────────
+% Use for wide diagrams (ratio > 1.3). Tiny title, no caption, max image.
+% \% ── Updated Landscape figure macro ──
+\newcommand{\landscapefig}[1]{%
+    \begin{center}
+        \vspace{-0.2cm}
+        % Reduced height from 0.88 to 0.75 to ensure it fits completely
+        \includegraphics[width=\linewidth, height=0.75\textheight, keepaspectratio]{#1}
+    \end{center}
+}
+
+% ── Portrait figure with text on the left ────────────────────────────────────
+% Use for tall images (ratio < 1.0). Figure on right, bullets on left.
+% Args: {image path}{left-column content (raw LaTeX)}
+% ── Optimized Portrait figure macro ──
+\newcommand{\portraitslide}[2]{%
+    \begin{columns}[T]
+        \begin{column}{0.38\textwidth}
+            \vspace{0.1cm}
+            #2
+        \end{column}
+        \begin{column}{0.60\textwidth}
+            \centering
+            % Added a slight top margin and restricted the height further
+            \vspace{0.1cm}
+            \includegraphics[width=\linewidth, height=0.75\textheight, keepaspectratio]{#1}
+        \end{column}
+    \end{columns}
+}
+
+% ── Two-column figure slide ──────────────────────────────────────────────────
+\newcommand{\twofigs}[2]{%
+    \begin{columns}[c]
+        \begin{column}{0.48\textwidth}
+            \centering
+            \includegraphics[width=\linewidth, height=0.80\textheight, keepaspectratio]{#1}
+        \end{column}
+        \begin{column}{0.48\textwidth}
+            \centering
+            \includegraphics[width=\linewidth, height=0.80\textheight, keepaspectratio]{#2}
+        \end{column}
+    \end{columns}
+}
+
+% ── Three-column figure slide ────────────────────────────────────────────────
+\newcommand{\threefigs}[3]{%
+    \begin{columns}[c]
+        \begin{column}{0.32\textwidth}
+            \centering
+            \includegraphics[width=\linewidth, height=0.78\textheight, keepaspectratio]{#1}
+        \end{column}
+        \begin{column}{0.32\textwidth}
+            \centering
+            \includegraphics[width=\linewidth, height=0.78\textheight, keepaspectratio]{#2}
+        \end{column}
+        \begin{column}{0.32\textwidth}
+            \centering
+            \includegraphics[width=\linewidth, height=0.78\textheight, keepaspectratio]{#3}
+        \end{column}
+    \end{columns}
+}
+
+% ── Accent highlight text ────────────────────────────────────────────────────
+\newcommand{\hl}[1]{{\color{accentLight}\textbf{#1}}}
+
+% ── Slide subtitle (small gray text below title) ─────────────────────────────
+\newcommand{\slidesubtitle}[1]{%
+    {\color{textMid}\small #1}%
+    \vspace{0.2cm}%
+}

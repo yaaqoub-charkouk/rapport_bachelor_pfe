@@ -20,6 +20,8 @@
 \usepackage{tikz}
 \usetikzlibrary{positioning, arrows.meta}
 
+\usepackage{pdfpages}
+
 % --- THE FIXES START HERE ---
 
 % 1. Automatically keep figures inside their sections without forcing rigid page breaks
@@ -32,31 +34,76 @@
 \renewcommand{\floatpagefraction}{0.70}% A separate float page will only be created if the figure fills 70%+ of it
 
 \usepackage{pgfgantt}
+\usepackage[hidelinks]{hyperref}
+\usepackage[table]{xcolor}
+\usepackage{tocloft}   % <-- Add it here
+
+% TOC customization
+\renewcommand{\cftchappresnum}{Chapter~}
+\renewcommand{\cftchapaftersnum}{: }
+\settowidth{\cftchapnumwidth}{Chapter 10: }
+
 
 % --- THE FIXES END HERE ---
 
 \begin{document}
 
-% \input{cover_page}
-% \input{dedications}
-% \input{acknowledgements}
-% \input{abstract}
-% \input{acronyms}
-% \input{list_of_figures}
-% \input{list_of_tables}
-% \input{table_of_content}
-% \input{general_introduction}
+%====================================================
+% Cover page (no page number)
+%====================================================
+\pagenumbering{gobble}
+\input{cover_page}
+\clearpage
 
-% --- Core Body Chapters ---
-% \input{chapter1/chapter1_title}
-% \input{chapter1/chapter1}
+%====================================================
+% Front matter (Roman numbering)
+%====================================================
+\pagenumbering{Roman}
 
-% chapter 2
-% \input{chapter2/chapter2_title}
-% \input{chapter2/chapter2}
+\input{dedications}
+\clearpage
 
-%chapter3
+\input{acknowledgements}
+\clearpage
+
+\input{abstract}
+\clearpage
+
+\input{acronyms}
+\clearpage
+
+\input{list_of_figures}
+\clearpage
+
+\input{list_of_tables}
+\clearpage
+
+\input{table_of_content}
+\clearpage
+
+\input{general_introduction}
+\clearpage
+
+%====================================================
+% Main matter (Arabic numbering)
+%====================================================
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+\input{chapter1/chapter1_title}
+\input{chapter1/chapter1}
+
+\input{chapter2/chapter2_title}
+\input{chapter2/chapter2}
+
 \input{chapter3/chapter3_title}
 \input{chapter3/chapter3}
+
+\input{chapter4/chapter4_title}
+\input{chapter4/chapter4}
+
+\input{general_conclusion}
+
+\input{bibliography}
 
 \end{document}

@@ -1,0 +1,151 @@
+% =============================================================================
+%  SLIDES 11–23 — System Design (Architecture + Class + MPD + Sequences)
+% =============================================================================
+\section{System Design}
+
+% ─── Slide 11: Overall System Architecture ──────────────────────────────────
+% system_architecture.png is LANDSCAPE (1792x1236, ratio 1.45) — maximize
+\begin{frame}{Overall System Architecture}
+
+    \vspace{-0.2cm}
+    \landscapefig{figures/chapter3/system_architecture.png}
+
+\end{frame}
+
+
+% ─── Slide 12: Class Diagram ────────────────────────────────────────────────
+% class_diagram.pdf is PORTRAIT (612x792, ratio 0.77) — portrait layout
+\begin{frame}{Class Diagram}
+
+    \portraitslide{figures/chapter3/class_diagram.pdf}{%
+        \vspace{0.3cm}
+        {\color{accent}\normalsize\bfseries Principal entities}
+
+        \vspace{0.3cm}
+
+        \begin{itemize}
+            \item Abstract \hl{User} class with inheritance
+            \item \hl{Customer}, \hl{Agent}, \hl{Administrator}
+            \item \hl{Car}, \hl{Reservation}, \hl{Payment}
+            \item \hl{Agency}, \hl{Notification}
+        \end{itemize}
+
+        \vspace{0.25cm}
+
+        {\color{accent}\normalsize\bfseries Enumerations}
+
+        \vspace{0.15cm}
+        \begin{itemize}
+            \item Role, CarStatus
+            \item ReservationStatus
+            \item PaymentMethod
+            \item PaymentStatus
+        \end{itemize}
+    }
+
+\end{frame}
+
+
+% ─── Slide 13: Physical Database Model (MPD) ────────────────────────────────
+% mpd.png is LANDSCAPE (1792x1236, ratio 1.45) — maximize
+\begin{frame}{Physical Database Model}
+
+    \vspace{-0.2cm}
+    \landscapefig{figures/chapter3/mpd.png}
+
+\end{frame}
+
+
+% =============================================================================
+%  SEQUENCE DIAGRAMS — One per slide, maximize figure space
+%  All sequence diagrams are landscape (ratio ~1.5–1.68)
+% =============================================================================
+
+% ─── Slide 14: User Authentication ──────────────────────────────────────────
+\begin{frame}{User Authentication}
+
+    % \vspace{-0.2cm}
+    \landscapefig{figures/chapter3/Sequence Diagram: User Authentication.png}
+
+\end{frame}
+
+
+% ─── Slide 15: Customer Reservation Creation ────────────────────────────────
+\begin{frame}{Customer Reservation Creation}
+
+    \vspace{-0.2cm}
+    \landscapefig{figures/chapter3/sequence diagram_customer_reservation_creation1.png}
+
+\end{frame}
+
+
+% ─── Slide 16: User Profile Management ──────────────────────────────────────
+\begin{frame}{User Profile Management}
+
+    \vspace{-0.2cm}
+    \landscapefig{figures/chapter3/Sequence Diagram: User Manages Profile.png}
+
+\end{frame}
+
+
+% ─── Slide 17: Admin Manages Clients ────────────────────────────────────────
+\begin{frame}{Admin Manages Clients}
+
+    \vspace{-0.2cm}
+    \landscapefig{figures/chapter3/Sequence Diagram: Admin Manges Client.png}
+
+\end{frame}
+
+
+% ─── Slide 18: Admin Manages Agents ─────────────────────────────────────────
+\begin{frame}{Admin Manages Agents}
+
+    \vspace{-0.2cm}
+    \landscapefig{figures/chapter3/Sequence Diagram: Admin Manages Agent.png}
+
+\end{frame}
+
+
+% ─── Slide 19: Admin Manages Vehicles ───────────────────────────────────────
+\begin{frame}{Admin Manages Vehicles}
+
+    \vspace{-0.2cm}
+    \landscapefig{figures/chapter3/Sequence Diagram: Admin Manages Vehicles.png}
+
+\end{frame}
+
+
+% ─── Slide 20: Agent Confirms Reservation ───────────────────────────────────
+\begin{frame}{Agent Confirms Reservation}
+
+    \vspace{-0.2cm}
+    \landscapefig{figures/chapter3/Sequence Diagram: Agent Confirms Reservation.png}
+
+\end{frame}
+
+
+% ─── Slide 21: Agent Updates Reservation ────────────────────────────────────
+\begin{frame}{Agent Updates Reservation}
+
+    \vspace{-0.2cm}
+    \landscapefig{figures/chapter3/Sequence Diagram: Agent Updates Reservation.png}
+
+\end{frame}
+
+
+% ─── Slide 22: Agent Completes Reservation ──────────────────────────────────
+\begin{frame}{Agent Completes Reservation}
+
+    \vspace{-0.2cm}
+    \landscapefig{figures/chapter3/Sequence Diagram: Agent Complete Reservation.png}
+
+\end{frame}
+
+
+% ─── Slide 23: Agent Cancels Reservation ────────────────────────────────────
+\begin{frame}{Agent Cancels Reservation}
+
+    \vspace{-0.2cm}
+    \landscapefig{figures/chapter3/Sequence Diagram: Agent Cancels Reservation.png}
+
+\end{frame}

@@ -1,3 +1,8 @@
+\chapter{Specification \&  System Modeling}
+\label{ch:specification_modeling}
+
+
+
 \section{Introduction}
 \label{sec:modeling_introduction}
 The specification and modeling phase constitutes a fundamental step in the software development process, as it provides a formal representation of the system's structure, functionalities, and interactions. By transforming business requirements into standardized models, this phase facilitates communication between stakeholders and developers while ensuring a clear understanding of the system before implementation.
@@ -92,3 +97,274 @@ The use case diagram presented in Figure~\ref{fig:agent_usecase} illustrates the
 As illustrated in Figure~\ref{fig:agent_usecase}, the Agent actor interacts with several operational functionalities that support the management of reservations, vehicle returns, payments, and customer services. The diagram also highlights the \textit{include} relationships associated with reservation management and vehicle return processing, emphasizing the mandatory operations required to ensure the consistency and reliability of rental transactions. These interactions enable agents to efficiently supervise the rental process while maintaining accurate and up-to-date information within the central system.
 
 
+
+
+
+\newpage
+\subsection{Administrator Use Case Diagram}
+\label{subsec:administrator_use_case_diagram}
+The Administrator is responsible for supervising the overall operation of the Car Rental Management System and managing the resources required for its proper functioning. Unlike the Customer and the Agent, whose activities are mainly operational, the Administrator is entrusted with administrative tasks related to the management of the application's core entities.
+
+After authenticating, the Administrator can manage the vehicle fleet by adding new vehicles, updating vehicle information, consulting the list of available vehicles, deleting obsolete records, and assigning vehicles to maintenance whenever necessary. These functionalities ensure that the information stored in the system accurately reflects the status of the rental fleet.
+
+The Administrator is also responsible for managing customer accounts and employee information. This includes creating, updating, deleting, and consulting records related to customers and agents. These operations enable the rental agency to maintain accurate information about its users while ensuring that only authorized personnel can access the application according to their assigned roles.
+
+In addition, the Administrator manages the different rental agencies registered within the system. This functionality allows agency information to be maintained and updated, supporting the administration of the overall rental network. The Administrator may also consult system reports that provide an overview of the application's activities and facilitate administrative decision-making.
+
+The use case diagram presented in Figure~\ref{fig:admin_usecase} illustrates the clear structural pathways between the Administrator and the principal management functionalities provided by the Car Rental Management System.
+
+\input{figures/chapter3/3.3}
+
+As illustrated in Figure~\ref{fig:admin_usecase}, the Administrator interacts with the system through a set of management-oriented functionalities dedicated to vehicles, customers, agents, agencies, and reporting. The diagram emphasizes the administrative nature of this actor by grouping the different resource management operations into dedicated use cases. These interactions ensure the integrity of the application's data and support the effective administration of the Car Rental Management System.
+
+
+
+\FloatBarrier
+\clearpage 
+
+\subsection{Global Use Case Diagram}
+\label{subsec:global_use_case_diagram}
+After presenting the individual use case diagrams of the Customer, Agent, and Administrator, it is important to provide a comprehensive representation of the application's functional behavior. The Global Use Case Diagram combines the functionalities associated with each actor into a single model, offering a complete overview of the interactions within the Car Rental Management System.
+
+Unlike the previous diagrams, which focus on the responsibilities of a single actor, the Global Use Case Diagram illustrates how all users interact with the system and how their respective functionalities contribute to the overall vehicle rental process. It provides a unified view of the application's functional scope and clearly identifies the distribution of responsibilities among customers, agents, and administrators.
+
+The Customer interacts with the system to manage vehicle reservations, payments, invoices, and personal information. The Agent is responsible for supervising daily rental operations, including reservation management, vehicle return processing, payment validation, and consultation of customer and vehicle information. The Administrator oversees the administration of the application by managing vehicles, customers, agents, agencies, and other system resources required for the proper operation of the rental service.
+
+The Global Use Case Diagram represents a synthesis of the functional requirements identified during the analysis phase. It serves as a reference model for understanding the overall behavior of the application and establishes the basis for the structural and behavioral UML models presented in the following sections.
+
+The following pages present the complete Global Use Case Diagram.
+
+\includepdf[
+    pages={1}, 
+    width=\paperwidth, 
+    pagecommand={\thispagestyle{plain}}
+]{figures/chapter3/Global_useCase.pdf}
+
+\includepdf[
+    pages={2}, 
+    width=\paperwidth, 
+    pagecommand={
+        \thispagestyle{plain}
+        \refstepcounter{figure} % Step the counter here so it is local to the page
+        \label{fig:global_usecase}
+        \begin{tikzpicture}[remember picture, overlay]
+            \node[anchor=south, yshift=1.5cm] at (current page.south) 
+            {\textbf{Figure 3.4:} Global Use Case Diagram of the Car Rental Management System};
+        \end{tikzpicture}
+    }
+]{figures/chapter3/Global_useCase.pdf}
+
+
+
+
+\subsection{Class Diagram}
+\label{subsec:class_diagram}
+
+Before presenting the dynamic behavior of the system through sequence diagrams, it is essential to describe its static structure. The UML Class Diagram provides a conceptual representation of the application's architecture by identifying the principal classes, their attributes, inheritance relationships, associations, multiplicities, and the different enumerations used throughout the system. It constitutes one of the most important design artifacts, as it serves as a blueprint for the implementation of the application's object-oriented architecture.
+
+For the Car Rental Management System, the class diagram was established from the functional requirements identified during the analysis phase and reflects the organization adopted during the implementation of the backend using Spring Boot. The model is centered around the abstract User class, from which the three system actors—Customer, Agent, and Administrator—inherit their common characteristics. This inheritance mechanism promotes code reuse while allowing each actor to possess attributes and responsibilities specific to its role within the application.
+
+The business entities of the application are organized around the vehicle rental process. The Reservation class represents the core entity of the system and establishes the relationship between customers and vehicles while storing information related to reservation dates, pricing, and reservation status. Each reservation may be associated with a payment transaction represented by the Payment class, whereas the Car class models the characteristics and availability of vehicles managed by the rental agency. The Agency class centralizes information concerning the different rental agencies and maintains relationships with both vehicles and agents. In addition, the Notification class represents the messages generated by the system to inform users about important events such as reservation confirmation or payment updates.
+
+The diagram also introduces several UML enumerations, including Role, CarStatus, ReservationStatus, PaymentMethod, and PaymentStatus. These enumerations define the finite set of values that can be assigned to specific attributes and contribute to improving the consistency and integrity of the application's business model by restricting the possible states of the corresponding entities.
+
+The following page presents the UML Class Diagram of the Car Rental Management System. 
+
+\includepdf[
+    pages={1}, 
+    width=\paperwidth, 
+    pagecommand={
+        \thispagestyle{plain}
+        \refstepcounter{figure} % Manually increment the figure counter
+        \label{fig:class_diagram} % Label for reference
+        \begin{tikzpicture}[remember picture, overlay]
+            \node[anchor=south, yshift=1.5cm] at (current page.south) 
+            {\textbf{Figure 3.5:} UML Class Diagram of the Car Rental Management System};
+        \end{tikzpicture}
+    }
+]{figures/chapter3/class_diagram.pdf}
+
+As illustrated in Figure~\ref{fig:class_diagram}, the class diagram provides a comprehensive representation of the application's static architecture. It highlights how the different entities collaborate to support the vehicle rental process while ensuring a clear separation of responsibilities between users, reservations, vehicles, agencies, payments, and notifications. This structural model served as the foundation for the implementation of the application's domain model and facilitated the development of the business logic presented in the implementation phase.
+
+
+
+\section{System Architecture}
+\label{sec:system_architecture}
+
+The architecture of the Car Rental Management System was designed to provide a clear separation between the presentation, business, and data persistence layers. This layered organization improves maintainability, scalability, and code reusability while facilitating the integration of new functionalities throughout the development process.
+
+The application follows a client-server architecture composed of a React frontend, a Spring Boot backend, and a MariaDB relational database. Communication between the frontend and the backend is achieved through RESTful APIs using the HTTP protocol, while JSON is employed as the data exchange format. The backend exposes a collection of secured endpoints that implement the application's business logic and interact with the database through the Java Persistence API (JPA) and Hibernate.
+
+Security constitutes an essential component of the system architecture. Authentication and authorization are implemented using Spring Security together with JSON Web Tokens (JWT). After successful authentication, the backend generates a JWT containing the authenticated user's identity and assigned role. This token is subsequently transmitted with every protected request, allowing the backend to verify the user's identity and enforce role-based access control before processing any operation.
+
+The backend itself is organized according to a layered architecture that separates the different responsibilities of the application. REST Controllers receive incoming HTTP requests and expose the application's API endpoints. Service classes implement the business logic and enforce the business rules governing vehicle management, reservation processing, authentication, and user administration. Repository interfaces, implemented using Spring Data JPA, provide access to the persistence layer and manage communication with the relational database.
+
+The persistence layer relies on MariaDB to store all application data, including user accounts, agencies, vehicles, reservations, payments, and notifications. Hibernate acts as the Object-Relational Mapping (ORM) framework, automatically translating Java entities into relational database tables while simplifying database operations and reducing the amount of manual SQL code required during development.
+
+Figure~\ref{fig:system_architecture} illustrates the overall architecture adopted during the realization of the Car Rental Management System. It highlights the interactions between the frontend, backend, security components, and database while emphasizing the layered organization followed throughout the implementation.
+
+\input{figures/chapter3/3.16}
+
+As illustrated in Figure~\ref{fig:system_architecture}, users interact with the application through the React frontend, which communicates with the Spring Boot backend using RESTful web services. Authentication requests are processed by Spring Security, and authorized requests are validated using JSON Web Tokens before reaching the business layer. The business services interact with the persistence layer through Spring Data JPA and Hibernate, which manage all communication with the MariaDB database. This architectural organization promotes modularity, simplifies maintenance, and ensures a secure and efficient execution of the application's functionalities.
+
+
+
+
+
+
+
+
+\section{Database Design}
+\label{sec:database_design}
+
+The database constitutes one of the fundamental components of the Car Rental Management System, as it is responsible for storing and organizing all information required for the execution of the application's business processes. A well-designed database ensures data consistency, facilitates information retrieval, and supports the different operations performed by customers, agents, and administrators throughout the vehicle rental lifecycle.
+
+The database was designed according to the business requirements identified during the analysis phase and implemented using MariaDB, a relational database management system. The adopted structure organizes the application's data into a set of interconnected tables representing the principal entities involved in the rental process. These entities include users, customers, agents, administrators, agencies, vehicles, reservations, payments, and notifications.
+
+Special attention was given to defining the relationships between these entities in order to preserve referential integrity and avoid data redundancy. Primary keys uniquely identify each record, while foreign keys establish the associations between related tables. This relational organization enables the application to efficiently manage reservation processing, vehicle availability, payment transactions, and user administration while maintaining data consistency across all system modules.
+
+The database organization reflects the object-oriented design adopted by the application. The \texttt{User} table stores the common information shared by all authenticated users, including personal information and user roles. Additional role-specific information is maintained in the \texttt{Customer}, \texttt{Agent}, and \texttt{Administrator} tables, which are linked to the corresponding user records through foreign key relationships. This organization reduces data redundancy while allowing each user category to maintain its own specific attributes.
+
+Figure~\ref{fig:database_schema} presents the relational database schema of the Car Rental Management System.
+
+\input{figures/chapter3/3.17}
+
+Figure~\ref{fig:database_schema} illustrates the relational database schema adopted for the Car Rental Management System. The schema is organized around the \texttt{Reservation} table, which establishes the relationship between customers, vehicles, and agents throughout the rental process. The \texttt{Agency} table is associated with both vehicles and agents, allowing each agency to manage its own fleet and personnel. Payment information is maintained through the \texttt{Payment} table, while user notifications are stored in the \texttt{Notification} table and linked to the corresponding users. The use of primary keys and foreign keys guarantees referential integrity and ensures consistency between the different entities of the database.
+
+The relational database schema was designed to support the complete vehicle rental workflow while ensuring data integrity, minimizing redundancy, and maintaining consistency between related entities. It provides the persistence foundation of the application and was directly used to implement the JPA entities, repositories, and relationships developed in the Spring Boot backend presented in the implementation chapter.
+
+
+
+
+
+
+
+
+\section{Sequence Diagrams}
+\label{sec:sequence_diagrams}
+
+Sequence diagrams provide a dynamic representation of the Car Rental Management System by illustrating how the various software components interact during the execution of a particular functionality. While the class diagram describes the static structure of the application, sequence diagrams emphasize the behavioral aspect of the system by presenting the chronological exchange of messages between actors, controllers, repositories, and the database throughout the execution of a business process.
+
+The developed application follows a layered architecture composed of a React frontend, which is responsible for the presentation layer, and a Spring Boot backend that implements the business logic and data access layers. Each user request is processed through REST controllers before interacting with the persistence layer responsible for database operations. Consequently, the sequence diagrams presented in this section illustrate not only the communication between the different architectural layers but also the business rules that govern the execution of each operation.
+
+The following diagrams describe the principal execution scenarios implemented in the application. They cover user authentication, the complete reservation lifecycle, administrative management functionalities, and user profile management, thereby providing a comprehensive view of the application's dynamic behavior.
+
+\newpage
+\subsection{User Authentication}
+\label{subsec:user_authentication}
+
+Authentication represents the entry point of the application and constitutes the prerequisite for accessing all protected resources. Every interaction with the system requiring specific privileges begins with this process. Users submit their credentials through the React application, which forwards the authentication request to the backend REST API. The backend validates the supplied credentials using Spring Security, compares the submitted password with its encrypted counterpart stored in the database, and authenticates the user if the verification succeeds.
+
+Following successful authentication, the application generates a JSON Web Token (JWT) containing the authenticated user's identity and assigned role. This token is returned to the frontend and subsequently included in the header of every secured HTTP request, enabling role-based authorization throughout the application. In the event of invalid credentials, the authentication process terminates and an appropriate error response is returned. The sequence diagram presented below summarizes the interactions involved during the authentication process and illustrates the collaboration between the frontend, authentication components, persistence layer, and token generation mechanism.
+
+\input{figures/chapter3/3.12}
+\FloatBarrier
+
+\newpage
+\subsection{Customer Creates a Reservation}
+\label{subsec:customer_creates_reservation}
+
+Reservation creation constitutes the central business process of the Car Rental Management System. It represents the primary functionality through which customers interact with the application to reserve an available vehicle for a specified rental period. After selecting a vehicle and providing the desired pickup and return dates, the reservation request is transmitted from the frontend to the reservation controller responsible for coordinating the business logic.
+
+The backend first verifies the existence of the selected vehicle before validating its availability. Additional business rules are then applied to ensure that the requested rental period does not overlap with existing reservations associated with the same vehicle. Once these validations are successfully completed, the system calculates the total rental cost according to the selected dates and the vehicle's daily rental price. A new reservation is subsequently created with the status \texttt{PENDING}, awaiting confirmation by an authorized agent. Finally, the reservation is persisted in the database and the corresponding data transfer object is returned to the frontend. The sequence diagram below illustrates the complete reservation creation workflow.
+
+\input{figures/chapter3/3.6}
+\FloatBarrier
+
+\newpage
+\subsection{Agent Confirms a Reservation}
+\label{subsec:agent_confirms_reservation}
+
+Once a reservation has been submitted by a customer, it enters a validation stage during which an authorized agent reviews and confirms the request. This operation ensures that only valid reservations proceed to the rental phase while maintaining the consistency of vehicle availability within the system.
+
+Before confirming the reservation, the backend verifies that the reservation is currently in the \texttt{PENDING} state and confirms that the selected vehicle remains available. If these conditions are satisfied, the reservation is associated with the responsible agent, its status changes to \texttt{CONFIRMED}, and the corresponding vehicle status is updated to \texttt{RENTED}. These modifications are then persisted within the database before the updated reservation information is returned to the frontend. The following sequence diagram illustrates the interactions involved during the reservation confirmation process.
+
+\input{figures/chapter3/3.7}
+\FloatBarrier
+
+\newpage
+\subsection{Agent Updates a Reservation}
+\label{subsec:agent_updates_reservation}
+
+The application allows authorized agents to modify reservation information whenever corrections or adjustments become necessary before the reservation reaches its final state. This functionality guarantees that reservation records remain accurate while respecting the business constraints defined by the rental process.
+
+During the update operation, the system first retrieves the corresponding reservation before validating the new information provided by the agent. Whenever rental dates are modified, the application verifies that the updated period remains valid and recalculates the total rental cost accordingly. After all consistency checks have been successfully completed, the modified reservation is stored in the database and the updated information is returned to the client application. The following sequence diagram illustrates the complete reservation update process.
+
+\input{figures/chapter3/3.14}
+\FloatBarrier
+
+\newpage
+\subsection{Agent Cancels a Reservation}
+\label{subsec:agent_cancels_reservation}
+
+Reservation cancellation enables an authorized agent to terminate an existing reservation whenever requested by the customer or required by operational constraints. This functionality contributes to maintaining accurate reservation records while ensuring that vehicle availability is correctly updated for future customers.
+
+Before performing the cancellation, the backend verifies that the reservation satisfies the conditions required for cancellation. Once validated, the reservation status is updated to \texttt{CANCELLED}. When appropriate, the associated vehicle status is restored to \texttt{AVAILABLE}, allowing the vehicle to be reserved by another customer. The updated information is then persisted in the database before the final response is returned to the frontend. The corresponding sequence diagram illustrates these interactions in chronological order.
+
+\input{figures/chapter3/3.8}
+\FloatBarrier
+
+\newpage
+\subsection{Agent Completes a Reservation}
+\label{subsec:agent_completes_reservation}
+
+Reservation completion represents the final stage of the rental lifecycle. This operation is performed when the customer returns the rented vehicle at the end of the agreed rental period. Completing the reservation ensures that both reservation records and vehicle availability accurately reflect the current operational state of the rental agency.
+
+The backend first verifies that the reservation has previously been confirmed. After successful validation, the reservation status changes to \texttt{COMPLETED}, while the associated vehicle becomes available for future reservations by updating its status to \texttt{AVAILABLE}. Both entities are subsequently persisted within the database before the updated reservation information is returned to the client application. The following sequence diagram summarizes the reservation completion workflow.
+
+\input{figures/chapter3/3.15}
+\FloatBarrier
+
+The previous sequence diagrams describe the complete reservation lifecycle, beginning with customer authentication and ending with the completion of the rental process. Together, they demonstrate how the application enforces its business rules while maintaining data consistency across the different architectural layers. The following sequence diagrams focus on the administrative functionalities responsible for maintaining the application's master data.
+
+\newpage
+\subsection{Administrator Manages Customers}
+\label{subsec:admin_manages_customers}
+
+Customer management enables the administrator to maintain customer information throughout its lifecycle. This functionality includes creating new customer accounts, consulting customer information, updating customer profiles whenever modifications are required, and deleting customer records when appropriate. These operations contribute to maintaining accurate customer information and ensuring the integrity of the application's master data.
+
+Depending on the selected operation, the backend validates the received request, verifies the existence of the corresponding customer record, performs the requested persistence operation, and returns an appropriate response to the frontend. The following sequence diagram illustrates the different interactions involved in customer management.
+
+\input{figures/chapter3/3.9}
+\FloatBarrier
+
+\newpage
+\subsection{Administrator Manages Agents}
+\label{subsec:admin_manages_agents}
+
+Agent management enables administrators to supervise employee accounts responsible for handling daily rental operations. Through this functionality, administrators may register new agents, consult existing agent information, modify personal data, and remove inactive accounts whenever necessary. These operations ensure that only authorized personnel are granted access to operational functionalities within the application.
+
+Throughout the execution of these operations, the backend validates each request, verifies the existence of the corresponding records, performs the required database modifications, and returns the appropriate HTTP response to the frontend. The following sequence diagram presents the interactions involved during agent management.
+
+\input{figures/chapter3/3.10}
+\FloatBarrier
+
+\newpage
+\subsection{Administrator Manages Vehicles}
+\label{subsec:admin_manages_vehicles}
+
+Vehicle management enables administrators to maintain the rental fleet by creating, consulting, updating, and removing vehicle records. Since vehicles constitute the primary resource of the rental agency, maintaining accurate information regarding their characteristics and availability is essential for the proper execution of reservation operations.
+
+Each administrative request is processed by the corresponding controller before being validated and executed through the persistence layer. Once the requested operation has been successfully completed, the updated information is stored in the database and the corresponding response is returned to the frontend. The following sequence diagram illustrates the interactions associated with vehicle management.
+
+\input{figures/chapter3/3.11}
+\FloatBarrier
+
+Besides reservation and administrative operations, the application also provides profile management functionalities that allow authenticated users to consult and update their personal information without requiring administrative intervention.
+
+\newpage
+\subsection{User Manages Profile}
+\label{subsec:user_manages_profile}
+
+The profile management module allows authenticated users to consult and modify their personal information while preserving the security and integrity of their accounts. This functionality enables users to maintain accurate personal data without affecting sensitive information such as roles or authentication credentials.
+
+The system first identifies the authenticated user using the information contained within the JWT token before retrieving the corresponding profile from the database. After the requested modifications have been validated, the updated information is persisted and the resulting profile is returned to the frontend. This process guarantees that user information remains synchronized across all application layers while respecting the security constraints established by the authentication mechanism. The following sequence diagram illustrates the profile consultation and update workflow.
+
+\input{figures/chapter3/3.13}
+\FloatBarrier
+
+\subsection*{Conclusion}
+
+The sequence diagrams presented in this section complement the structural models introduced previously by illustrating the runtime behavior of the Car Rental Management System. They demonstrate how the React frontend, Spring Boot REST controllers, repositories, and database collaborate to execute the application's principal business processes while enforcing the corresponding business rules and maintaining data consistency.
+
+Together with the use case diagrams and the class diagram presented throughout this chapter, these sequence diagrams provide a comprehensive specification of both the structural and behavioral aspects of the proposed Car Rental Management System, thereby establishing a solid foundation for the implementation phase described in the following chapter.

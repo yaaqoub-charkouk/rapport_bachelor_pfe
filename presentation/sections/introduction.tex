@@ -1,0 +1,171 @@
+% ─── Slide 2: Presentation Outline ──────────────────────────────────────────
+\begin{frame}{Presentation Outline}
+
+    \vspace{0.3cm}
+
+    \begin{columns}[T]
+        \begin{column}{0.48\textwidth}
+            \begin{enumerate}
+                \item[\color{accentLight}\textbf{I.}] \textbf{Introduction}\\
+                    {\color{textMid}\small Context, objectives, methodology}
+
+                \vspace{0.35cm}
+
+                \item[\color{accentLight}\textbf{II.}] \textbf{Project Analysis}\\
+                    {\color{textMid}\small Use case diagrams}
+
+                \vspace{0.35cm}
+
+                \item[\color{accentLight}\textbf{III.}] \textbf{System Design}\\
+                    {\color{textMid}\small Architecture, class diagram, database}
+            \end{enumerate}
+        \end{column}
+
+        \begin{column}{0.48\textwidth}
+            \begin{enumerate}
+                \item[\color{accentLight}\textbf{IV.}] \textbf{Implementation}\\
+                    {\color{textMid}\small Technologies, workflows, interfaces}
+
+                \vspace{0.35cm}
+
+                \item[\color{accentLight}\textbf{V.}] \textbf{Deployment \& Testing}\\
+                    {\color{textMid}\small Docker, API validation}
+
+                \vspace{0.35cm}
+
+                \item[\color{accentLight}\textbf{VI.}] \textbf{Conclusion}\\
+                    {\color{textMid}\small Achievements \& future work}
+            \end{enumerate}
+        \end{column}
+    \end{columns}
+
+\end{frame}
+% =============================================================================
+%  SLIDES 2–6 — Introduction
+% =============================================================================
+\section{Introduction}
+
+
+
+
+% ─── Slide 3: Context & Motivation ──────────────────────────────────────────
+% proposed_solution.png is landscape (1536x1024, ratio 1.5)
+\begin{frame}{Context \& Motivation}
+
+    \begin{columns}[T]
+        \begin{column}{0.42\textwidth}
+            \vspace{0.2cm}
+            \begin{itemize}
+                \item Manual processes, paper records, spreadsheets
+                \item Reservation conflicts \& data inconsistencies
+                \item Limited visibility on fleet availability
+                \item Need for \hl{centralized automation}
+                \item Digital transformation of rental agencies
+            \end{itemize}
+        \end{column}
+
+        \begin{column}{0.55\textwidth}
+            \centering
+            \includegraphics[width=\linewidth, height=0.80\textheight, keepaspectratio]{figures/chapter1/figure1.2.png}
+        \end{column}
+    \end{columns}
+
+\end{frame}
+
+
+% ─── Slide 4: Project Objectives ────────────────────────────────────────────
+\begin{frame}{Project Objectives}
+
+    \vspace{0.3cm}
+
+    \begin{columns}[T]
+        \begin{column}{0.48\textwidth}
+            \begin{itemize}
+                \item Develop a \hl{complete web platform} for car rental management
+
+                \vspace{0.2cm}
+
+                \item Secure \hl{role-based authentication} (Customer, Agent, Admin)
+
+                \vspace{0.2cm}
+
+                \item Automate the full \hl{reservation lifecycle}
+
+                \vspace{0.2cm}
+
+                \item Centralize vehicle \& customer data
+            \end{itemize}
+        \end{column}
+
+        \begin{column}{0.48\textwidth}
+            \begin{itemize}
+                \item Implement \hl{RESTful APIs} with Spring Boot
+
+                \vspace{0.2cm}
+
+                \item Build a responsive \hl{Next.js frontend}
+
+                \vspace{0.2cm}
+
+                \item Containerize with \hl{Docker} for portable deployment
+
+                \vspace{0.2cm}
+
+                \item Validate through \hl{API testing}
+            \end{itemize}
+        \end{column}
+    \end{columns}
+
+\end{frame}
+
+
+% ─── Slide 5: Development Methodology ───────────────────────────────────────
+% development_life_cycle.png is PORTRAIT (1024x1536, ratio 0.67)
+\begin{frame}{Development Methodology}
+
+    \portraitslide{figures/chapter2/development_life_cycle.png}{%
+        \vspace{0.3cm}
+        {\color{accent}\normalsize\bfseries Structured lifecycle}
+
+        \vspace{0.3cm}
+
+        \begin{itemize}
+            \item Requirements analysis
+            \item System design \& UML
+            \item Backend development
+            \item Frontend development
+            \item Testing \& validation
+            \item Documentation
+        \end{itemize}
+
+        \vspace{0.3cm}
+        {\color{textMid}\small Each phase builds on the previous one to ensure consistency.}
+    }
+
+\end{frame}
+
+
+% ─── Slide 6: Project Roadmap ───────────────────────────────────────────────
+% project_roadmap_fig.png is PORTRAIT (1830x2416, ratio 0.76)
+\begin{frame}{Project Roadmap}
+
+    \portraitslide{figures/chapter2/project_roadmap_fig.png}{%
+        \vspace{0.3cm}
+        {\color{accent}\normalsize\bfseries Gantt Chart}
+
+        \vspace{0.3cm}
+
+        \begin{itemize}
+            \item Requirements \& modeling
+            \item Database design
+            \item Backend implementation
+            \item API testing
+            \item Frontend development
+            \item Integration \& docs
+        \end{itemize}
+
+        \vspace{0.3cm}
+        {\color{textMid}\small Progressive realization from analysis to deployment.}
+    }
+
+\end{frame}

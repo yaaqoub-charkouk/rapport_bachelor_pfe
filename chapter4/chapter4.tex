@@ -1,0 +1,688 @@
+\chapter{System Implementation \& Validation}
+\label{ch:implementation_validation}
+
+
+
+
+\section{Introduction}
+\label{sec:chapter4_intro}
+
+The previous chapter presented the specification and modeling of the Car Rental Management System through UML diagrams and database design. These design artifacts established the structural and behavioral foundations of the application by defining its actors, functional requirements, system architecture, and interactions between the different software components.
+
+Building upon these specifications, this chapter focuses on the practical realization of the proposed solution. It describes how the conceptual models introduced in the previous chapter were transformed into a fully functional web-based application using modern software development technologies. Particular attention is given to the implementation choices adopted throughout the project and to the different components that collectively ensure the correct operation of the system.
+
+The implementation process followed a progressive and modular approach. Since every protected functionality of the application depends on secure user identification, the development began with the implementation of the authentication and authorization mechanisms based on Spring Security and JSON Web Tokens (JWT). Once the security infrastructure was established, the remaining backend modules were progressively developed, including user management, vehicle management, agency management, and the reservation management module, which represents the core business functionality of the application.
+
+After completing the backend implementation, extensive API testing and validation activities were carried out to verify the correctness of the implemented business rules and ensure the reliability of the exposed RESTful services. The frontend application was subsequently developed using React, providing an intuitive graphical interface that interacts seamlessly with the backend through REST APIs and enables customers, agents, and administrators to perform their respective operations.
+
+This chapter presents the implementation details of the developed application by describing the development environment, the authentication and security mechanisms, the backend architecture, the reservation management module, the API validation process, the frontend implementation, and the resulting user interfaces. Together, these sections demonstrate how the proposed design was successfully transformed into a complete, secure, and functional Car Rental Management System.
+
+
+
+
+\section{Development Environment}
+\label{sec:development_environment}
+
+The development of the Car Rental Management System was carried out using a modern software development environment that provides the necessary tools for backend development, frontend development, database management, testing, and version control. The selected environment ensured compatibility between the different technologies employed throughout the project while facilitating implementation, debugging, and deployment activities.
+
+The application was developed following a client-server architecture. The backend was implemented using Spring Boot and Java, whereas the frontend was developed using React. Data persistence was ensured through the MariaDB relational database management system, while RESTful communication between the frontend and backend was achieved using the HTTP protocol and JSON data format.
+
+The following subsections present the hardware and software environments used during the realization of the project.
+
+\subsection{Hardware Environment}
+\label{subsec:hardware_environment}
+
+Table~\ref{tab:hardware_environment} summarizes the hardware configuration used for the development and testing of the application.
+
+\begin{table}[htbp]
+\centering
+\caption{Hardware Environment}
+\vspace{0.25cm} % Added spacing after the table caption
+\label{tab:hardware_environment}
+\small
+\renewcommand{\arraystretch}{1.3} % Enhances readability by adding vertical padding to rows
+\begin{tabular}{|l|p{0.55\textwidth}|}
+\hline
+\textbf{Component} & \textbf{Specification} \\ \hline
+Processor & Intel Core i5 \\ \hline
+Memory (RAM) & 16 GB \\ \hline
+Storage & SSD 512 GB \\ \hline
+Operating System & Ubuntu 24.04 LTS \\ \hline
+\end{tabular}
+\end{table}
+
+The selected hardware configuration provided sufficient computational resources to simultaneously execute the React frontend, the Spring Boot backend, the MariaDB database server, and the development tools required throughout the implementation and testing phases.
+
+\subsection{Software Environment}
+\label{subsec:software_environment}
+
+The software environment consists of the development tools, frameworks, and technologies employed during the realization of the application. Table~\ref{tab:software_environment} presents the principal software components used throughout the project.
+
+\begin{table}[htbp]
+\centering
+\caption{Software Environment}
+\vspace{0.25cm} % Added spacing after the table caption
+\label{tab:software_environment}
+\small
+\renewcommand{\arraystretch}{1.3} % Enhances readability by adding vertical padding to rows
+\begin{tabular}{|l|p{0.55\textwidth}|}
+\hline
+\textbf{Software} & \textbf{Purpose} \\ \hline
+Java JDK 21 & Backend programming language \\ \hline
+Spring Boot & Backend application framework \\ \hline
+React & Frontend development framework \\ \hline
+MariaDB & Relational database management system \\ \hline
+Hibernate / Spring Data JPA & Object-relational mapping and database access \\ \hline
+Spring Security & Authentication and authorization \\ \hline
+JSON Web Token (JWT) & Secure user authentication \\ \hline
+Apache Maven & Dependency management and project build \\ \hline
+IntelliJ IDEA & Backend development environment \\ \hline
+Visual Studio Code & Frontend development environment \\ \hline
+Postman & REST API testing and validation \\ \hline
+Git \& GitHub & Version control and collaborative development \\ \hline
+\end{tabular}
+\end{table}
+
+Together, these hardware and software resources provided a stable and efficient development environment that supported the implementation, testing, and validation of the Car Rental Management System. The combination of modern development frameworks and supporting tools contributed to improving productivity, ensuring code quality, and facilitating collaboration among the project team members.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\section{Technologies Used}
+\label{sec:technologies_used}
+
+The implementation of the Car Rental Management System relied on a set of modern technologies and development frameworks selected according to the functional and technical requirements identified during the design phase. These technologies were chosen for their reliability, performance, scalability, and compatibility with the client-server architecture adopted throughout the project. Together, they provide the necessary tools for developing a secure, maintainable, and efficient web application.
+
+\input{figures/chapter4/4.1}
+As illustrated in Figure~\ref{fig:development_environment}, the implementation environment combines modern frontend and backend technologies with a robust relational database and professional development tools. React was used to implement the user interface, while Spring Boot provided the backend framework responsible for business logic and RESTful web services. MariaDB was selected as the database management system, whereas Maven simplified dependency management and project building. Development and testing activities were performed using IntelliJ IDEA, Visual Studio Code, Postman, and Git, ensuring an efficient and collaborative software development process.
+
+\subsection{Spring Boot}
+\label{subsec:tech_spring_boot}
+Spring Boot was selected as the backend development framework due to its simplicity, modular architecture, and extensive ecosystem. It provides integrated support for dependency injection, RESTful web services, security, database access, and application configuration. Its convention-over-configuration approach significantly reduced development time while ensuring a well-structured and maintainable backend architecture.
+
+\subsection{React}
+\label{subsec:tech_react}
+The frontend application was developed using React, a JavaScript library designed for building interactive and dynamic user interfaces. React adopts a component-based architecture that promotes code reusability and simplifies interface maintenance. Its efficient rendering mechanism enables responsive user interactions while facilitating communication with the backend through REST APIs.
+
+\subsection{MariaDB}
+\label{subsec:tech_mariadb}
+MariaDB was chosen as the relational database management system for storing and managing the application's persistent data. It provides high performance, reliability, and full support for relational database concepts such as primary keys, foreign keys, transactions, and referential integrity. MariaDB serves as the central repository for user accounts, vehicles, reservations, payments, agencies, and notifications.
+
+\subsection{Spring Data JPA and Hibernate}
+\label{subsec:tech_jpa_hibernate}
+Data persistence was implemented using Spring Data JPA together with Hibernate as the Object-Relational Mapping (ORM) framework. Hibernate automatically maps Java entities to relational database tables, simplifying database operations while reducing the amount of manually written SQL code. Spring Data JPA further facilitates data access by providing repository interfaces that support common CRUD operations and custom queries.
+
+\subsection{Spring Security and JSON Web Tokens (JWT)}
+\label{subsec:tech_security_jwt}
+Application security was implemented using Spring Security in combination with JSON Web Tokens (JWT). Spring Security provides authentication and authorization mechanisms that protect the application's REST endpoints, while JWT enables stateless authentication by generating secure tokens containing the authenticated user's identity and assigned role. This mechanism ensures that only authorized users can access protected resources according to their permissions.
+
+\subsection{Apache Maven}
+\label{subsec:tech_maven}
+Apache Maven was used as the project's build automation and dependency management tool. Maven simplifies project configuration by automatically downloading and managing the external libraries required by the application. It also standardizes the project structure and facilitates compilation, testing, and packaging processes.
+
+\subsection{Postman}
+\label{subsec:tech_postman}
+Postman was employed during the development and testing phases to validate the RESTful APIs exposed by the backend. It enabled the verification of request and response formats, authentication mechanisms, business rules, and error handling before integrating the backend services with the frontend application.
+
+\subsection{Git and GitHub}
+\label{subsec:tech_git_github}
+Version control was managed using Git, while GitHub served as the collaborative platform for source code hosting and project management. These tools facilitated collaborative development by allowing team members to track code modifications, manage different development branches, resolve conflicts, and maintain a complete history of the project's evolution.
+
+\bigskip
+The combination of these technologies resulted in a coherent and efficient development ecosystem capable of supporting the functional and non-functional requirements of the Car Rental Management System. Each technology fulfills a specific role within the application architecture, and together they contribute to the development of a secure, scalable, and maintainable software solution.
+
+
+
+\section{Authentication and Security}
+\label{sec:authentication_security}
+
+Security constitutes one of the fundamental aspects of the Car Rental Management System, as the application manages sensitive information related to customers, employees, reservations, and payment transactions. To ensure that only authorized users can access protected resources, a comprehensive authentication and authorization mechanism was implemented using Spring Security and JSON Web Tokens (JWT).
+
+The authentication process begins when a user submits valid credentials through the React frontend. These credentials are transmitted securely to the backend REST API, where Spring Security authenticates the user by verifying the submitted email and password against the encrypted information stored in the database. Passwords are protected using the BCrypt hashing algorithm, ensuring that they are never stored in plain text.
+
+Once the user's identity has been successfully verified, the backend generates a JSON Web Token containing the authenticated user's identity and assigned role. This token is returned to the frontend and securely stored on the client side. For every subsequent request to a protected REST endpoint, the frontend includes the JWT within the HTTP Authorization header using the Bearer authentication scheme.
+
+Upon receiving a protected request, the backend validates the authenticity and expiration date of the token before extracting the user's identity and authorities. Spring Security then authorizes the requested operation according to the user's assigned role, ensuring that customers, agents, and administrators can access only the functionalities corresponding to their permissions.
+
+This stateless authentication mechanism eliminates the need to maintain user sessions on the server while providing a secure and scalable solution for protecting the application's RESTful services. Combined with role-based access control, JWT authentication ensures that all business operations are executed only by authenticated and authorized users, thereby preserving the integrity and confidentiality of the system.
+
+\input{figures/chapter4/4.2}
+
+As illustrated in Figure~\ref{fig:authentication_workflow}, user credentials are first authenticated through Spring Security using the UserDetailsService and AuthenticationManager components. After successful authentication, a signed JWT containing the user's identity and role is generated and returned to the frontend. During every subsequent request, the JWT filter validates the received token before establishing the user's authentication within the Spring Security context. Only valid requests are forwarded to the protected REST controllers, while invalid or expired tokens result in an unauthorized response.
+
+This stateless authentication mechanism eliminates the need to maintain user sessions on the server while providing a secure and scalable solution for protecting the application's RESTful services. Combined with role-based access control, JWT authentication ensures that all business operations are executed only by authenticated and authorized users, thereby preserving the integrity and confidentiality of the system.
+
+
+
+
+\section{Backend Implementation}
+\label{sec:backend_implementation}
+
+The backend of the Car Rental Management System was developed using the Spring Boot framework following a layered architecture that separates the different responsibilities of the application. This architectural organization improves maintainability, readability, scalability, and code reusability by ensuring that each layer performs a well-defined role within the system.
+
+The backend exposes a collection of RESTful web services that allow the React frontend to perform all application operations through HTTP requests. These services implement the business logic associated with user management, authentication, agency management, vehicle management, reservation processing, payment management, and profile management while ensuring that all business rules are consistently enforced.
+
+The implementation follows the Model–View–Controller (MVC) design pattern combined with Spring Boot's dependency injection mechanism. Incoming HTTP requests are received by REST controllers, which delegate business operations to the corresponding service classes. The service layer contains the application's business logic and communicates with the persistence layer through Spring Data JPA repositories. Finally, the repositories interact with the MariaDB database using Hibernate as the Object-Relational Mapping (ORM) framework.
+
+The principal backend packages include:
+
+\begin{itemize}
+    \item \textbf{Controller}: exposes the REST API endpoints and handles incoming HTTP requests.
+    \item \textbf{Service}: implements the application's business logic and validates business rules.
+    \item \textbf{Repository}: provides database access using Spring Data JPA.
+    \item \textbf{Entity}: represents the application's domain model and database tables.
+    \item \textbf{DTO}: defines Data Transfer Objects used for communication between the frontend and backend.
+    \item \textbf{Mapper}: converts entities into DTOs and vice versa.
+    \item \textbf{Security}: contains the authentication, authorization, JWT, and Spring Security configuration.
+    \item \textbf{Exception}: centralizes exception handling and custom error management.
+    \item \textbf{Configuration}: contains application configuration classes.
+\end{itemize}
+
+Figure~\ref{fig:backend_architecture} illustrates the organization adopted for the backend implementation.
+
+\input{figures/chapter4/4.3}
+\FloatBarrier
+
+As illustrated in Figure~\ref{fig:backend_architecture}, the backend follows a clear layered organization in which requests flow from the presentation layer to the persistence layer. Controllers receive HTTP requests from the frontend and invoke the appropriate service methods. The service layer applies the required business rules before interacting with the repositories responsible for database operations. Entities represent the persistent data model, while DTOs and mappers ensure efficient and secure data exchange between the backend and the frontend. Security components intercept protected requests and verify authentication and authorization before allowing access to the business layer.
+
+This layered implementation considerably simplifies maintenance and future evolution of the application. Since each layer has a specific responsibility, modifications can be introduced without affecting unrelated components, making the backend architecture modular, extensible, and well suited for enterprise-level web applications.
+
+
+
+
+
+\section{Reservation Management Module}
+\label{sec:reservation_module}
+
+The Reservation Management Module represents the core business component of the Car Rental Management System. It is responsible for coordinating the complete vehicle reservation lifecycle while enforcing the business rules defined during the analysis and design phases. This module was implemented using the layered architecture provided by Spring Boot and constitutes the central functionality of the backend application.
+
+The implementation follows the standard Spring Boot architecture based on Controllers, Services, Repositories, Data Transfer Objects (DTOs), and JPA Entities. Incoming HTTP requests are first received by the Reservation Controller, which exposes the RESTful API endpoints related to reservation management. The controller delegates the processing of each request to the Reservation Service, where the application's business logic is implemented. Database operations are performed through the Reservation Repository using Spring Data JPA, while Hibernate automatically manages the persistence of reservation entities within the MariaDB database.
+
+\input{figures/chapter4/4.4}
+
+As illustrated in Figure~\ref{fig:reservation_module_workflow}, the Reservation Management Module follows the layered architecture adopted throughout the backend implementation. Client requests are received by the Reservation Controller, which delegates the processing to the Reservation Service. The service performs the necessary business validations, including vehicle availability verification, reservation date validation, overlap detection, and rental price calculation before interacting with the persistence layer through the repository. Depending on the requested operation, the module also updates the reservation and vehicle statuses before returning the appropriate response to the client.
+
+Several business rules were implemented to ensure the consistency and reliability of reservation processing. Before creating a reservation, the system verifies that the selected vehicle exists and is available for the requested rental period. Date conflicts with existing reservations are detected in order to prevent double booking. Once all validations have been successfully completed, the application calculates the total rental cost according to the vehicle's daily rental price and the reservation duration before storing the reservation with the \texttt{PENDING} status.
+
+The module also manages the complete reservation lifecycle after creation. Authorized agents can confirm pending reservations, update reservation information when necessary, cancel reservations, or complete the rental process once the vehicle has been returned. During these operations, the application automatically updates both the reservation status and the associated vehicle status, ensuring that vehicle availability always remains synchronized with the reservation records stored in the database.
+
+To improve the maintainability of the backend, dedicated Data Transfer Objects (DTOs) were used to exchange information between the client and the server without exposing the internal entity model. The mapping between entities and DTOs is handled within the service layer, providing a clear separation between the persistence model and the API exposed to the frontend.
+
+The Reservation Management Module therefore centralizes the application's principal business operations while guaranteeing data integrity, enforcing business constraints, and maintaining consistency between reservations, vehicles, customers, and agents throughout the entire rental process.
+
+
+
+
+
+\section{API Testing and Validation}
+\label{sec:api_testing}
+
+After implementing the different backend modules, a comprehensive testing phase was conducted to verify the correctness of the application's RESTful services and to ensure that the implemented business rules behaved as expected. Since the frontend was developed independently from the backend, the REST APIs were validated before integration using Postman, allowing each endpoint to be tested under various execution scenarios.
+
+The testing process focused on verifying both functional correctness and application security. Each API endpoint was executed using appropriate HTTP methods while supplying different request parameters and authentication tokens. Successful scenarios were tested to ensure that valid requests produced the expected responses, whereas invalid scenarios were executed to verify that the application correctly handled errors and enforced the defined business constraints.
+
+\input{figures/chapter4/4.5}
+
+As illustrated in Figure~\ref{fig:api_testing_validation}, Postman was used to simulate client requests and validate the behavior of the REST API before frontend integration. The testing workflow included sending authenticated HTTP requests, verifying JSON request and response structures, validating business rules implemented in the service layer, checking the correctness of HTTP status codes, and confirming that authentication, authorization, and input validation mechanisms operated as expected. This process ensured that the backend services were reliable and fully functional prior to their integration with the React frontend.
+
+Special attention was given to the Reservation Management Module because it represents the core functionality of the system. Reservation creation was tested by validating vehicle availability, rental period verification, overlapping reservation detection, and total price calculation. Additional tests verified the reservation lifecycle, including confirmation, modification, cancellation, and completion, ensuring that reservation statuses and vehicle statuses remained synchronized throughout each operation.
+
+Authentication and authorization mechanisms were also thoroughly validated. Protected endpoints were accessed using valid and invalid JSON Web Tokens to verify that only authenticated users could access secured resources. Furthermore, role-based authorization was tested to ensure that customers, agents, and administrators could only perform operations corresponding to their assigned permissions.
+
+The testing phase also included validation of input data and exception handling. Requests containing invalid or incomplete information were intentionally submitted to confirm that the backend returned appropriate HTTP status codes and descriptive error messages. These tests verified the effectiveness of the validation mechanisms implemented using Jakarta Validation annotations together with the global exception handler.
+
+The successful execution of these tests confirmed the correctness of the implemented REST APIs, the reliability of the business logic, and the effectiveness of the security mechanisms. Consequently, the validated backend services provided a stable foundation for the integration of the React frontend and the complete deployment of the Car Rental Management System.
+
+
+
+
+
+
+
+\section{Frontend Implementation}
+\label{sec:frontend_implementation}
+
+The frontend layer of the Car Rental Management System was developed using Next.js, a React-based framework that enables the creation of modern, scalable, and high-performance web applications. This layer is responsible for providing an interactive user interface that allows clients, agents, and administrators to access and manipulate system functionalities through a clear and intuitive graphical experience.
+
+The frontend communicates with the backend through RESTful APIs implemented in Spring Boot. All data exchanged between both layers is formatted in JSON, ensuring a lightweight and standardized communication mechanism. The frontend also implements JWT-based authentication, which guarantees secure access to protected resources.
+
+In order to better organize the implementation, the frontend is structured into multiple logical subsections, as described below.
+
+\subsection{Frontend Architecture}
+The frontend follows a modular and component-based architecture, designed to improve maintainability, scalability, and code reusability. The application is structured using the Next.js App Router, where each page is defined as a route under the \texttt{app/} directory.
+
+The architecture is divided into the following main layers:
+\begin{itemize}
+    \item \textbf{Pages Layer:} Responsible for routing and page rendering.
+    \item \textbf{Components Layer:} Reusable UI components such as headers and form elements.
+    \item \textbf{Services Layer:} Responsible for API communication with the backend.
+    \item \textbf{Context Layer:} Manages global authentication state.
+\end{itemize}
+
+This separation of concerns ensures a clear distinction between presentation logic, business communication, and state management.
+
+\input{figures/chapter4/4.6}
+
+\subsection{Communication with the Backend}
+Communication between the frontend and backend is performed through HTTP requests targeting the REST API exposed at:
+\begin{center}
+    \texttt{http://localhost:8080/api}
+\end{center}
+
+The frontend interacts with endpoints such as:
+\begin{itemize}
+    \item \texttt{/auth/login}
+    \item \texttt{/auth/register}
+    \item \texttt{/cars}
+    \item \texttt{/me}
+\end{itemize}
+
+All requests and responses are handled in JSON format. For secured endpoints, the frontend attaches a JWT token inside the HTTP request header using the following format:
+\begin{center}
+    \texttt{Authorization: Bearer <token>}
+\end{center}
+
+This mechanism ensures that only authenticated users can access protected resources.
+
+\subsection{Authentication and Session Management}
+Authentication is implemented through a dedicated service module located in the frontend services layer. This module handles:
+\begin{itemize}
+    \item User login
+    \item User registration
+    \item Token storage
+    \item User logout
+\end{itemize}
+
+After successful authentication, the backend returns a JWT token, which is:
+\begin{itemize}
+    \item Stored in browser cookies
+    \item Maintained in the global authentication context
+    \item Automatically used in subsequent API requests
+\end{itemize}
+
+This approach allows the application to maintain a stateless authentication mechanism, consistent with the backend design based on Spring Security and JWT.
+
+\subsection{Profile Management Module}
+The profile management module enables authenticated users to access and update their personal information. This module interacts with the backend using the following endpoints:
+\begin{itemize}
+    \item \texttt{GET /api/me} (retrieve profile data)
+    \item \texttt{PATCH /api/me} (update profile information)
+\end{itemize}
+
+The profile page displays user information such as name, email, phone number, address, CIN, and driving license number.
+
+An additional interface is provided for editing profile data, including password update functionality. Before submitting data to the backend, the frontend performs client-side validation, such as:
+\begin{itemize}
+    \item Verification of password confirmation
+    \item Checking required fields
+    \item Filtering empty or undefined values before submission
+\end{itemize}
+This improves data integrity and reduces unnecessary backend processing.
+
+\subsection{Car Listing Module}
+The car listing module represents one of the main functional interfaces of the system. It retrieves available vehicles from the backend using the endpoint:
+\begin{center}
+    \texttt{GET /api/cars}
+\end{center}
+
+Each vehicle is displayed with the following attributes:
+\begin{itemize}
+    \item Brand and model
+    \item Year of manufacture
+    \item License plate number
+    \item Price per day
+    \item Availability status
+\end{itemize}
+
+The user interface is implemented using a responsive grid layout, ensuring compatibility across different screen sizes and devices.
+
+A reservation button is associated with each vehicle; however, in the current implementation, this functionality is limited to authentication verification and user feedback, while the full reservation workflow is intended for future development.
+
+\subsection{Navigation and Layout System}
+The application includes a global navigation system implemented through a reusable \texttt{Header} component. This component is present across all pages and provides access to the main sections of the application, including:
+\begin{itemize}
+    \item Home page
+    \item Car listing page
+    \item Contact page
+    \item User profile or authentication page
+\end{itemize}
+
+The navigation bar dynamically adapts according to the authentication state of the user. If a user is authenticated, a ``Mon Compte'' button is displayed; otherwise, a ``Connexion'' button is shown. This behavior is controlled through the authentication context.
+
+\subsection{User Experience and Interface Design}
+The frontend was designed with a strong focus on usability and responsiveness. A modern UI design system was implemented using utility-based styling, ensuring visual consistency across the application.
+
+The user experience is enhanced through:
+\begin{itemize}
+    \item Loading indicators during API calls
+    \item Toast notifications for success and error messages
+    \item Responsive design for mobile and desktop devices
+    \item Clear form validation and feedback mechanisms
+\end{itemize}
+These elements contribute to a smooth and intuitive interaction between the user and the system.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Frontend User Interfaces}
+\label{sec:frontend_interfaces}
+
+The frontend application provides an intuitive and responsive graphical interface that enables users to interact with the Car Rental Management System through a web browser. Developed using React, the user interface emphasizes simplicity, responsiveness, and ease of navigation while maintaining seamless communication with the Spring Boot backend through RESTful APIs. The following subsections present the principal interfaces implemented during the development of the application.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newpage
+\subsection{Home Page}
+
+The home page serves as the main entry point of the application. It introduces the car rental service, presents the company's main features, and provides quick access to the available vehicles, authentication pages, and contact information. The interface was designed using a modern responsive layout to provide an attractive and user-friendly experience for visitors.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=1.0\textwidth]{figures/chapter4/home.png}
+\caption{Home page of the Car Rental Management System}
+\label{fig:home_page}
+\end{figure}
+\FloatBarrier
+
+\newpage
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Authentication Interface}
+
+The authentication interface allows registered users to securely access the application by entering their email address and password. Authentication requests are transmitted to the backend through protected REST APIs, where user credentials are validated and a JSON Web Token (JWT) is generated. This token is subsequently used to authorize access to protected resources.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=1.0\textwidth]{figures/chapter4/login.png}
+\caption{User login interface}
+\label{fig:login_interface}
+\end{figure}
+\FloatBarrier
+
+\newpage
+\subsection{Registration Interface}
+The registration interface enables new customers to create an account by providing their personal information, contact details, driving license information, and authentication credentials. Once the registration process is successfully completed, users can authenticate and access the services offered by the application.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=1.0\textwidth]{figures/chapter4/register.png}
+\caption{Customer registration interface}
+\label{fig:register_interface}
+\end{figure}
+\FloatBarrier
+
+\newpage
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Vehicle Catalog}
+
+The vehicle catalog displays the fleet of available cars retrieved dynamically from the backend database through RESTful services. Each vehicle card provides essential information, including the brand, model, manufacturing year, registration number, availability status, and rental price per day. This interface allows customers to browse the available vehicles before making a reservation.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=1.0\textwidth]{figures/chapter4/cars.png}
+\caption{Vehicle catalog interface}
+\label{fig:cars_interface}
+\end{figure}
+\FloatBarrier
+
+\newpage
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Reservation Management Interface}
+
+The reservation interface enables authenticated customers to view and manage their reservations. Users can consult reservation details such as rental dates, reserved vehicle, reservation status, and total rental price. This interface communicates directly with the reservation management module implemented in the Spring Boot backend.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=1.0\textwidth]{figures/chapter4/reservation.png}
+\caption{Reservation management interface}
+\label{fig:reservation_interface}
+\end{figure}
+\FloatBarrier
+
+\newpage
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{User Profile Interface}
+
+The user profile interface displays the authenticated user's personal information, including contact details and account information retrieved from the backend. It provides a centralized view of the customer's profile while ensuring that only authenticated users can access their personal data.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=1.0\textwidth]{figures/chapter4/account.png}
+\caption{User profile interface}
+\label{fig:account_interface}
+\end{figure}
+\FloatBarrier
+
+\newpage
+\subsection{Profile Modifiction Interface}
+The profile modification interface allows users to update their personal information and change their password. Before being transmitted to the backend, the entered data is validated to ensure consistency and correctness. This functionality improves the maintainability of user accounts while preserving application security.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=1.0\textwidth]{figures/chapter4/modify_account.png}
+\caption{Profile modification interface}
+\label{fig:modify_account_interface}
+\end{figure}
+\FloatBarrier
+
+\newpage
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Contact Interface}
+
+The contact page provides customers with the company's contact information and facilitates communication between users and the rental agency. Through this interface, users can easily locate the agency's contact details whenever assistance or additional information is required.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=1.0\textwidth]{figures/chapter4/contact.png}
+\caption{Contact page}
+\label{fig:contact_interface}
+\end{figure}
+\FloatBarrier
+
+\newpage
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Administrator Dashboard}
+
+The administrator dashboard provides a centralized interface for managing the application's resources. Through this dashboard, administrators can supervise vehicles, customers, reservations, agencies, and other administrative operations. Access to this interface is restricted according to the role-based authorization mechanisms implemented in the backend using Spring Security and JWT authentication.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=1.0\textwidth]{figures/chapter4/admin_panel.png}
+\caption{Administrator dashboard}
+\label{fig:admin_dashboard}
+\end{figure}
+\FloatBarrier
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+The implemented frontend interfaces provide a modern, responsive, and user-friendly environment that simplifies interaction with the Car Rental Management System. By integrating seamlessly with the Spring Boot backend through RESTful APIs, users can authenticate securely, browse the available fleet, manage reservations, update their personal information, and perform administrative tasks according to their assigned roles. These interfaces demonstrate the successful implementation of the presentation layer while ensuring usability, responsiveness, consistency, and an improved user experience across the entire application.
+
+
+
+\subsection{Conclusion}
+The frontend implementation successfully transforms the backend REST API into a fully functional and interactive web application. Through its modular architecture, secure authentication mechanism, and role-based interface design, the frontend ensures a clear separation of concerns while maintaining a seamless user experience.
+
+This layer plays a crucial role in completing the overall system architecture by providing an accessible interface that enables users to efficiently interact with the Car Rental Management System in a secure and structured manner.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Application Containerization}
+\label{sec:containerization}
+
+To facilitate deployment and ensure a consistent execution environment across different machines, the Car Rental Management System was containerized using Docker. Containerization encapsulates each software component together with its runtime environment and dependencies inside isolated containers, thereby eliminating configuration inconsistencies between development and deployment platforms.
+
+The application was deployed following a multi-container architecture in which each major component of the system executes inside an independent container. The orchestration of these containers was achieved using Docker Compose, allowing the entire application stack to be started through a single command while automatically managing service dependencies and network communication.
+
+%----------------------------------------------------------------------------
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=1.0\textwidth]{figures/chapter4/docker_architecture.png}
+\caption{Overall Docker deployment architecture}
+\label{fig:docker_architecture}
+\end{figure}
+\FloatBarrier
+%
+%----------------------------------------------------------------------------
+
+\subsection{Containerized Architecture}
+
+The containerized environment consists of three principal services:
+
+\begin{itemize}
+    \item \textbf{Frontend Container}: hosts the React application responsible for the graphical user interface. The frontend is exposed through port \texttt{3000} and communicates with the backend through RESTful APIs.
+
+    \item \textbf{Backend Container}: executes the Spring Boot application responsible for the business logic, authentication, reservation management, and all REST services. The backend is exposed through port \texttt{8080}.
+
+    \item \textbf{Database Container}: runs MariaDB version 11 and stores all persistent application data including users, vehicles, reservations, agencies, and payments. Database files are preserved using a Docker volume to guarantee data persistence even after container recreation.
+\end{itemize}
+
+Docker Compose automatically creates an isolated virtual network allowing the containers to communicate internally using their service names. For example, the backend accesses the database using the hostname \texttt{db} rather than relying on an external IP address.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Backend Container}
+
+The backend container was built using a multi-stage Docker build in order to reduce the final image size while improving security and deployment efficiency.
+
+During the first stage, a Java Development Kit (JDK 21) image was used to compile the Spring Boot application. Maven downloaded all project dependencies, compiled the source code, and generated the executable JAR file.
+
+The second stage uses a lightweight Java Runtime Environment (JRE 21) image that contains only the components required to execute the application. The generated JAR file is copied from the build stage into the runtime image, significantly reducing the size of the final container.
+
+To improve security, the application is executed using a dedicated non-root user instead of the default root account. Finally, the backend exposes port \texttt{8080}, through which the REST APIs become accessible to the frontend application.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=1.0\textwidth]{figures/chapter4/backend_docker_build.png}
+\caption{Multi-stage Docker image used for the Spring Boot backend}
+\label{fig:backen_architecture}
+\end{figure}
+\FloatBarrier
+% Caption:
+% Multi-stage Docker image used for the Spring Boot backend
+%
+%----------------------------------------------------------------------------
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newpage
+\subsection{Frontend Container}
+
+The frontend application was containerized using a multi-stage Docker build to optimize both the image size and deployment process. Similar to the backend, the Docker image separates the build environment from the runtime environment, ensuring that only the files required to execute the application are included in the final image.
+
+During the first stage, a lightweight Node.js 20 Alpine image installs all project dependencies defined in the \texttt{package.json} file using the \texttt{npm ci} command. This stage guarantees reproducible dependency installation while improving Docker layer caching.
+
+The second stage is responsible for building the production version of the React application. The previously installed dependencies are reused, the application source code is copied into the container, and the production build is generated using the \texttt{npm run build} command. During this process, the Next.js application is optimized for production deployment.
+
+The final stage creates a lightweight runtime image containing only the compiled application, public assets, production dependencies, and configuration files required for execution. To improve security, the application runs using a dedicated non-root user instead of the root account. Finally, the container exposes port \texttt{3000}, making the web interface accessible through a browser while communicating with the backend REST API.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=1.0\textwidth]{figures/chapter4/frontend_docker_build.png}
+\caption{Multi-stage Docker image used for the frontend application}
+\label{fig:frontend_docker_build}
+\end{figure}
+\FloatBarrier
+% Caption:
+% Multi-stage Docker image used for the frontend application
+%
+%----------------------------------------------------------------------------
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Database Container}
+
+The persistence layer was deployed using an official MariaDB 11 Docker image. During container initialization, Docker automatically creates the project database together with the configured database user and credentials.
+
+A health check mechanism was configured to verify that the database is fully initialized before allowing the backend container to start. This guarantees that the Spring Boot application never attempts to establish a database connection before MariaDB becomes operational.
+
+In addition, a persistent Docker volume named \texttt{db\_data} stores all database files outside the container lifecycle, ensuring that application data remains available even if containers are recreated or updated.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Service Orchestration Using Docker Compose}
+
+Docker Compose was used to orchestrate the execution of all application services. The \texttt{docker-compose.yml} configuration file defines the three services, their execution order, exposed ports, environment variables, dependencies, and persistent storage.
+
+The backend service depends on the successful initialization of the database through a health check mechanism, while the frontend service starts only after the backend container becomes available. This automated orchestration considerably simplifies application deployment by requiring only a single command to build and launch the complete system.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=1.0\textwidth]{figures/chapter4/docker_compose.png}
+\caption{Service dependency graph defined in Docker Compose}
+\label{fig:docker_compose}
+\end{figure}
+\FloatBarrier
+% Caption:
+% Service dependency graph defined in Docker Compose
+%
+%----------------------------------------------------------------------------
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Benefits of Containerization}
+
+The adoption of Docker provided several practical advantages throughout the implementation of the project. First, it ensured that all developers worked within identical software environments, eliminating dependency and configuration conflicts. Second, it simplified application deployment by packaging all required services into reusable containers that can be executed on any machine supporting Docker.
+
+Furthermore, containerization improves application portability, facilitates future deployment on cloud platforms or production servers, simplifies maintenance, and provides better isolation between the frontend, backend, and database services. The use of persistent Docker volumes also guarantees data durability while allowing containers to be recreated without affecting the stored information.
+
+The successful containerization of the Car Rental Management System demonstrates that the developed application is not only functional during development but is also prepared for reliable deployment in real-world environments.
+
+
+
+\newpage
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Database Implementation}
+\label{sec:database_implementation}
+
+The persistence layer of the Car Rental Management System was implemented using MariaDB as the relational database management system. The database is responsible for storing all application data, including user accounts, vehicles, reservations, agencies, payments, and other business entities required by the system. The choice of MariaDB provides reliability, high performance, and compatibility with the Spring Boot ecosystem.
+
+Communication between the application and the database is achieved through Spring Data JPA and Hibernate. These technologies implement the Object-Relational Mapping (ORM) paradigm, allowing Java objects to be automatically mapped to relational database tables. Consequently, developers can manipulate entities directly without writing large amounts of SQL code, improving maintainability and reducing development complexity.
+
+The database schema was generated from the entity classes defined within the application. Relationships between entities, such as one-to-many, many-to-one, and one-to-one associations, were implemented using JPA annotations. This approach guarantees data consistency while simplifying the management of relationships between customers, vehicles, reservations, payments, and agencies.
+
+The repository layer follows the Repository design pattern provided by Spring Data JPA. Each repository extends the \texttt{JpaRepository} interface, which automatically provides common database operations such as insertion, modification, deletion, pagination, and searching. Additional custom queries were implemented whenever the application's business logic required more specific data retrieval.
+
+Persistent storage is ensured through the MariaDB Docker container introduced in the previous section. A dedicated Docker volume preserves all database files independently of the container lifecycle, ensuring that application data remains available after container updates or recreation.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=1.0\textwidth]{figures/chapter4/database_architecture.png}
+\caption{Persistence architecture implemented using Spring Data JPA and MariaDB}
+\label{fig:database_architecture}
+\end{figure}
+\FloatBarrier
+%
+% Caption:
+% Persistence architecture implemented using Spring Data JPA and MariaDB
+%
+%----------------------------------------------------------------------------
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Entity Relationships}
+
+The database model was designed to accurately represent the different actors and business processes involved in the car rental management system. The principal entities include customers, administrators, agencies, vehicles, reservations, payments, and authentication information. These entities are interconnected through relational constraints that preserve data integrity while supporting the application's business rules.
+
+For example, each reservation is associated with one customer and one vehicle, while a customer may create multiple reservations over time. Similarly, each payment is linked to a specific reservation, allowing the system to maintain complete traceability of rental transactions. These relationships ensure consistency across the application while simplifying data retrieval through Hibernate.
+
+\input{figures/chapter3/3.17}
+
+\newpage
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Chapter Summary}
+
+This chapter presented the implementation of the Car Rental Management System by describing the principal technologies and architectural components developed throughout the project. The backend implementation detailed the Spring Boot architecture, RESTful services, authentication mechanisms, and reservation management module, while the frontend implementation demonstrated the organization of the React application and its principal user interfaces.
+
+The chapter also introduced the application's persistence layer implemented using MariaDB and Spring Data JPA, together with the containerized deployment environment based on Docker and Docker Compose. The combination of these technologies resulted in a secure, modular, scalable, and maintainable software solution capable of supporting the functional requirements identified during the analysis and design phases.
+
+The following chapter presents the testing and validation of the developed application in order to verify its correctness, reliability, and compliance with the specified system requirements.
+\newpage

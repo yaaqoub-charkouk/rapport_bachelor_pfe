@@ -1,0 +1,65 @@
+% =============================================================================
+%  SLIDES 35–38 — Deployment
+% =============================================================================
+\section{Deployment \& Testing}
+
+% ─── Slide 35: Docker Deployment Architecture ──────────────────────────────
+% docker_architecture.png is LANDSCAPE (1658x949, ratio 1.75)
+\begin{frame}{Docker Deployment Architecture}
+
+    \vspace{-0.2cm}
+    \landscapefig{figures/chapter4/docker_architecture.png}
+
+\end{frame}
+
+
+% ─── Slide 36: Docker Compose Orchestration ─────────────────────────────────
+% docker_compose.png is LANDSCAPE (1536x1024, ratio 1.5)
+\begin{frame}{Docker Compose — Service Orchestration}
+
+    \vspace{-0.2cm}
+    \landscapefig{figures/chapter4/docker_compose.png}
+
+\end{frame}
+
+
+% ─── Slide 37: Backend Docker Image ─────────────────────────────────────────
+% backend_docker_build.png is LANDSCAPE (1536x1024, ratio 1.5)
+\begin{frame}{Backend Docker Image}
+
+    \vspace{-0.2cm}
+    \landscapefig{figures/chapter4/backend_docker_build.png}
+
+\end{frame}
+
+
+% ─── Slide 38: Frontend Docker Image ────────────────────────────────────────
+% frontend_docker_build.png is PORTRAIT (1024x1536, ratio 0.67) — very tall!
+\begin{frame}{Frontend Docker Image}
+
+    \portraitslide{figures/chapter4/frontend_docker_build.png}{%
+        \vspace{0.3cm}
+        {\color{accent}\normalsize\bfseries Multi-stage build}
+
+        \vspace{0.3cm}
+
+        \begin{itemize}
+            \item \hl{Stage 1}: Install dependencies\\
+                {\color{textMid}\small Node.js 20 Alpine + npm ci}
+
+            \vspace{0.2cm}
+
+            \item \hl{Stage 2}: Build production\\
+                {\color{textMid}\small Next.js optimized build}
+
+            \vspace{0.2cm}
+
+            \item \hl{Stage 3}: Runtime image\\
+                {\color{textMid}\small Minimal, non-root user}
+        \end{itemize}
+
+        \vspace{0.3cm}
+        {\color{textMid}\small Exposed on port \texttt{3000}.}
+    }
+
+\end{frame}
